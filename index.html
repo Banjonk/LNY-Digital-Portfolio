@@ -3,401 +3,1101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LNY Digital Solution | ศูนย์รวมผลงานและระบบจัดการธุรกิจ</title>
+    <title>LNY Digital Solution | บริการออกแบบระบบบัญชี Web App และการ์ดเชิญ E-Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --sidebar-bg: #0f172a;
             --sidebar-hover: #1e293b;
-            --accent: #2563eb;
-            --accent-light: #38bdf8;
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #e2e8f0;
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --bg-main: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
-        body { background-color: var(--bg); color: var(--text); user-select: none; overflow-x: hidden; }
 
-        /* โครงสร้างหลักแบ่งซ้าย-ขวา เต็มหน้าจอ */
-        .app-layout { display: flex; min-height: 100vh; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
 
-        /* แถบเมนูด้านซ้าย (Sidebar) */
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ================= SIDEBAR ================= */
         .sidebar {
-            width: 290px;
-            background: var(--sidebar-bg);
-            color: #fff;
-            padding: 24px 18px;
+            width: 300px;
+            background-color: var(--sidebar-bg);
+            color: #f8fafc;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             position: fixed;
-            top: 0; left: 0; bottom: 0;
-            z-index: 100;
-            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
         }
-        .brand-box { text-align: center; padding-bottom: 18px; border-bottom: 1px solid #1e293b; }
-        .brand-logo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-light); margin-bottom: 10px; background: #fff; }
-        .brand-box h1 { font-size: 1.2rem; color: #fff; margin-bottom: 4px; }
-        .brand-box p { font-size: 0.78rem; color: #94a3b8; line-height: 1.4; }
 
-        /* ปุ่มเมนูหมวดหมู่หลักฝั่งซ้าย */
-        .menu-group { margin: 20px 0; display: flex; flex-direction: column; gap: 10px; }
-        .menu-label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; padding-left: 8px; }
+        .sidebar-header {
+            padding: 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .sidebar-header:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .sidebar-logo {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #38bdf8;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+            margin-bottom: 12px;
+            background: #1e293b;
+        }
+
+        .sidebar-brand {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+
+        .sidebar-sub {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 14px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar-menu::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        .menu-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            padding: 0 10px 8px;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            margin-bottom: 6px;
+        }
+
         .nav-btn {
             width: 100%;
-            text-align: left;
-            padding: 13px 16px;
-            border: 1px solid transparent;
-            border-radius: 12px;
             background: transparent;
+            border: none;
             color: #cbd5e1;
-            font-size: 0.95rem;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
             font-weight: 500;
-            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            transition: 0.2s;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
         }
-        .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
-        .nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35); }
-        .badge-count { background: rgba(255,255,255,0.2); font-size: 0.75rem; padding: 2px 8px; border-radius: 20px; }
 
-        /* ปุ่ม Fastwork ด้านล่างซ้าย */
-        .sidebar-footer { padding-top: 16px; border-top: 1px solid #1e293b; text-align: center; }
-        .btn-fastwork {
-            display: block;
+        .nav-btn:hover {
+            background: var(--sidebar-hover);
+            color: #ffffff;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        .nav-btn-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-count {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .chevron {
+            font-size: 0.75rem;
+            transition: transform 0.25s ease;
+            opacity: 0.8;
+        }
+
+        .nav-btn.open .chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown Submenu */
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-left: 14px;
+            margin-top: 2px;
+        }
+
+        .submenu.open {
+            max-height: 500px;
+        }
+
+        .sub-btn {
             width: 100%;
-            background: #f59e0b;
+            background: transparent;
+            border: none;
+            border-left: 2px solid #334155;
+            color: #94a3b8;
+            padding: 9px 12px;
+            font-size: 0.83rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2px;
+        }
+
+        .sub-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: #38bdf8;
+        }
+
+        .sub-btn.active-sub {
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            border-left-color: #38bdf8;
+            font-weight: 600;
+        }
+
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: #0b1120;
+        }
+
+        .btn-fastwork-side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
             color: #0f172a;
+            text-decoration: none;
             font-weight: 700;
+            font-size: 0.9rem;
             padding: 12px;
             border-radius: 10px;
-            text-decoration: none;
-            font-size: 0.92rem;
-            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .btn-fastwork:hover { background: #fbbf24; transform: translateY(-2px); }
-        .copyright { font-size: 0.72rem; color: #64748b; margin-top: 10px; }
 
-        /* พื้นที่แสดงผลฝั่งขวา (Main Content) */
+        .btn-fastwork-side:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.45);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.72rem;
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        /* ================= MAIN CONTENT ================= */
         .main-content {
+            margin-left: 300px;
             flex: 1;
-            margin-left: 290px;
-            padding: 24px 28px;
-            height: 100vh;
-            overflow-y: auto;
+            padding: 32px 36px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* ซ่อน/แสดงแต่ละหน้าหมวดหมู่ */
-        .panel { display: none; animation: fadeIn 0.25s ease; }
-        .panel.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        /* Mobile Header */
+        .mobile-topbar {
+            display: none;
+            background: var(--sidebar-bg);
+            color: #fff;
+            padding: 12px 18px;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
 
-        .panel-header { margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .panel-header h2 { font-size: 1.4rem; color: var(--sidebar-bg); }
-        .panel-header p { font-size: 0.88rem; color: var(--muted); }
+        .hamburger {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
 
-        /* แท็บ Google Sheets */
-        .sheets-container { background: var(--card); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
-        .sheets-tabs { display: flex; flex-wrap: wrap; background: #e2e8f0; padding: 8px 8px 0; gap: 5px; }
-        .tab-btn { padding: 8px 13px; border: none; border-radius: 8px 8px 0 0; background: #cbd5e1; color: #334155; font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: 0.2s; }
-        .tab-btn:hover { background: #f8fafc; }
-        .tab-btn.active { background: #ffffff; color: var(--accent); font-weight: 600; }
+        /* View Sections */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
 
-        .sheet-bar { padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .sheet-bar h3 { font-size: 0.98rem; color: var(--sidebar-bg); }
-        .sheet-bar span { font-size: 0.8rem; color: var(--muted); display: block; }
+        .view-section.active-view {
+            display: block;
+        }
 
-        .iframe-box { position: relative; width: 100%; height: calc(100vh - 235px); min-height: 430px; background: #f8fafc; }
-        .iframe-box iframe { width: 100%; height: 100%; border: none; }
-        .lock-tag { position: absolute; bottom: 10px; right: 12px; background: rgba(15,23,42,0.85); color: #fff; font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; pointer-events: none; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-        /* การ์ดสำหรับ Web App และ E-Card */
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-        .card-tag { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 0.72rem; font-weight: 600; padding: 2px 9px; border-radius: 20px; margin-bottom: 8px; width: fit-content; }
-        .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--sidebar-bg); }
-        .card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
-        .card-btns { display: flex; gap: 8px; }
-        .btn { flex: 1; text-align: center; padding: 8px 10px; border-radius: 8px; text-decoration: none; font-size: 0.82rem; font-weight: 600; transition: 0.2s; }
-        .btn-blue { background: var(--accent); color: #fff; }
-        .btn-blue:hover { background: #1d4ed8; }
-        .btn-gray { background: #f1f5f9; color: var(--sidebar-bg); border: 1px solid #cbd5e1; }
-        .btn-gray:hover { background: #e2e8f0; }
+        /* ================= HOME / HERO WELCOME VIEW ================= */
+        .welcome-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+            border-radius: 24px;
+            padding: 48px 40px;
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
 
-        /* รองรับหน้าจอมือถือ */
-        @media (max-width: 820px) {
-            .app-layout { flex-direction: column; }
-            .sidebar { position: relative; width: 100%; height: auto; padding: 16px; }
-            .brand-logo { width: 70px; height: 70px; }
-            .menu-group { flex-direction: row; flex-wrap: wrap; margin: 12px 0; }
-            .menu-label { display: none; }
-            .nav-btn { flex: 1; min-width: 140px; padding: 10px 12px; font-size: 0.85rem; }
-            .main-content { margin-left: 0; height: auto; padding: 16px; }
-            .iframe-box { height: 460px; }
+        .welcome-card::before {
+            content: "";
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .welcome-logo {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+            margin-bottom: 20px;
+            background: #0f172a;
+        }
+
+        .welcome-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .welcome-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-desc {
+            max-width: 760px;
+            margin: 0 auto 28px;
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: #e2e8f0;
+            font-weight: 300;
+        }
+
+        .welcome-guide-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            color: #fef08a;
+            font-weight: 500;
+            margin-bottom: 26px;
+        }
+
+        .welcome-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-primary {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Service Overview Cards on Home */
+        .services-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .service-pillar {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-pillar:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+        }
+
+        .pillar-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+        }
+
+        .pillar-title {
+            font-size: 1.08rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .pillar-text {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .pillar-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ================= CATEGORY / PORTFOLIO HEADER ================= */
+        .section-header-bar {
+            background: var(--card-bg);
+            padding: 22px 26px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .section-title-group h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title-group p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .btn-back-home {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-back-home:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        /* Portfolio Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .work-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 22px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .work-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.07);
+            border-color: #cbd5e1;
+        }
+
+        .work-card.highlighted-card {
+            border-color: #2563eb;
+            background: #f8faff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .work-card h3 {
+            font-size: 1.08rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .work-card p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-demo {
+            flex: 1;
+            text-align: center;
+            background: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 9px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-demo:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-order {
+            flex: 1;
+            text-align: center;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 9px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-order:hover {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+            .mobile-topbar {
+                display: flex;
+            }
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px 16px;
+            }
+            .welcome-card {
+                padding: 32px 20px;
+            }
+            .welcome-title {
+                font-size: 1.6rem;
+            }
         }
     </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
 
-<div class="app-layout">
-    <!-- แถบเมนูซ้าย (อยู่กับที่ ไม่ต้องเลื่อน) -->
-    <aside class="sidebar">
-        <div>
-            <div class="brand-box">
-                <img src="images/agent-profile.jpg" alt="LNY Digital Solution" class="brand-logo">
-                <h1>LNY Digital Solution</h1>
-                <p>คลิกเลือกหมวดหมู่ผลงานด้านล่าง<br>เพื่อทดลองใช้งานระบบจริง</p>
+    <!-- Mobile Header -->
+    <div class="mobile-topbar">
+        <div style="font-weight: 700; font-size: 1rem;">⚡ LNY Digital Solution</div>
+        <button class="hamburger" onclick="toggleMobileSidebar()">☰ เมนูบริการ</button>
+    </div>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header" onclick="showHome()" title="คลิกเพื่อกลับหน้าหลัก">
+            <!-- เปลี่ยนชื่อไฟล์โลโก้ตรงนี้ให้ตรงกับรูปโลโก้ของคุณ -->
+            <img src="images/agent-profile.jpg" alt="LNY Digital Solution Logo" class="sidebar-logo" onerror="this.src='https://ui-avatars.com/api/?name=LNY&background=0284c7&color=fff&size=150&bold=true'">
+            <div class="sidebar-brand">LNY Digital Solution</div>
+            <div class="sidebar-sub">บริการออกแบบระบบดิจิทัลครบวงจร<br>คลิกเลือกหมวดงานด้านล่าง</div>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-label">เมนูหลัก & หมวดหมู่บริการ</div>
+
+            <!-- 1. Home Button -->
+            <div class="nav-item">
+                <button class="nav-btn active" id="btn-home" onclick="showHome()">
+                    <span class="nav-btn-left">🏠 หน้าหลัก (ภาพรวมแบรนด์)</span>
+                </button>
             </div>
 
-            <div class="menu-group">
-                <div class="menu-label">เลือกหมวดหมู่ตัวอย่างงาน</div>
-                <button class="nav-btn active" onclick="switchPanel('panel-sheets', this)">
-                    <span>📊 ระบบ Google Sheets</span>
-                    <span class="badge-count">7</span>
+            <!-- 2. Google Sheets Dropdown -->
+            <div class="nav-item">
+                <button class="nav-btn" id="btn-sheets" onclick="toggleCategory('sheets')">
+                    <span class="nav-btn-left">📊 ระบบ Google Sheets</span>
+                    <span class="nav-right">
+                        <span class="badge-count">7</span>
+                        <span class="chevron">▼</span>
+                    </span>
                 </button>
-                <button class="nav-btn" onclick="switchPanel('panel-webapp', this)">
-                    <span>🌐 ตัวอย่าง Web App</span>
-                    <span class="badge-count">3</span>
+                <div class="submenu" id="sub-sheets">
+                    <button class="sub-btn" onclick="selectWork('sheets', 'sheet-tax', this)">• ระบบบัญชี-ภาษี Fastwork</button>
+                    <button class="sub-btn" onclick="selectWork('sheets', 'sheet-pos', this)">• ระบบขายหน้าร้าน POS & สต็อก</button>
+                    <button class="sub-btn" onclick="selectWork('sheets', 'sheet-quote', this)">• ระบบใบเสนอราคา-ใบกำกับภาษี</button>
+                    <button class="sub-btn" onclick="selectWork('sheets', 'sheet-hr', this)">• ระบบ HR & คำนวณเงินเดือน</button>
+                    <button class="sub-btn" onclick="selectWork('sheets', 'sheet-crm', this)">• ระบบ CRM ติดตามการขาย</button>
+                    <button class="sub-btn" onclick="selectWork('sheets', 'sheet-bom', this)">• ระบบคำนวณต้นทุนสูตร (BOM)</button>
+                    <button class="sub-btn" onclick="selectWork('sheets', 'sheet-stock', this)">• ระบบคุมคลังสินค้าอัตโนมัติ</button>
+                </div>
+            </div>
+
+            <!-- 3. Web App Dropdown -->
+            <div class="nav-item">
+                <button class="nav-btn" id="btn-webapp" onclick="toggleCategory('webapp')">
+                    <span class="nav-btn-left">🌐 ตัวอย่าง Web App</span>
+                    <span class="nav-right">
+                        <span class="badge-count">3</span>
+                        <span class="chevron">▼</span>
+                    </span>
                 </button>
-                <button class="nav-btn" onclick="switchPanel('panel-ecard', this)">
-                    <span>💌 การ์ดเชิญ E-Card</span>
-                    <span class="badge-count">7</span>
+                <div class="submenu" id="sub-webapp">
+                    <button class="sub-btn" onclick="selectWork('webapp', 'web-insurance', this)">• LNY Insurance Advisor</button>
+                    <button class="sub-btn" onclick="selectWork('webapp', 'web-movie', this)">• LNY Movie Radar</button>
+                    <button class="sub-btn" onclick="selectWork('webapp', 'web-tools', this)">• WebToolsHub เครื่องมือออนไลน์</button>
+                </div>
+            </div>
+
+            <!-- 4. E-Card Dropdown -->
+            <div class="nav-item">
+                <button class="nav-btn" id="btn-ecard" onclick="toggleCategory('ecard')">
+                    <span class="nav-btn-left">💌 การ์ดเชิญ E-Card</span>
+                    <span class="nav-right">
+                        <span class="badge-count">5</span>
+                        <span class="chevron">▼</span>
+                    </span>
                 </button>
+                <div class="submenu" id="sub-ecard">
+                    <button class="sub-btn" onclick="selectWork('ecard', 'card-ordination', this)">• การ์ดงานอุปสมบท (Ordination)</button>
+                    <button class="sub-btn" onclick="selectWork('ecard', 'card-graduation', this)">• การ์ดยินดีจบการศึกษา (Graduation)</button>
+                    <button class="sub-btn" onclick="selectWork('ecard', 'card-birthday', this)">• การ์ดเชิญงานวันเกิด (Birthday)</button>
+                    <button class="sub-btn" onclick="selectWork('ecard', 'card-newyear', this)">• การ์ดอวยพรปีใหม่ (New Year)</button>
+                    <button class="sub-btn" onclick="selectWork('ecard', 'card-memorial', this)">• การ์ดกำหนดการงานศพ (Memorial)</button>
+                </div>
             </div>
         </div>
 
         <div class="sidebar-footer">
-            <a href="https://fastwork.com/user/2patps" target="_blank" class="btn-fastwork">🚀 สั่งทำงานผ่าน Fastwork</a>
+            <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-fastwork-side">
+                ⚡ ติดต่องานผ่าน Fastwork
+            </a>
             <div class="copyright">© 2026 LNY Digital Solution</div>
         </div>
     </aside>
 
-    <!-- พื้นที่แสดงผลฝั่งขวา -->
+    <!-- Main Right Content Area -->
     <main class="main-content">
 
-        <!-- หมวดที่ 1: Google Sheets (แสดงเป็นหน้าแรกทันที) -->
-        <section id="panel-sheets" class="panel active">
-            <div class="panel-header">
+        <!-- ================= 1. HOME / DEFAULT VIEW ================= -->
+        <section class="view-section active-view" id="view-home">
+            <div class="welcome-card">
+                <!-- เปลี่ยนชื่อไฟล์โลโก้ตรงนี้ให้ตรงกับรูปโลโก้ของคุณ -->
+                <img src="images/agent-profile.jpg" alt="LNY Digital Solution" class="welcome-logo" onerror="this.src='https://ui-avatars.com/api/?name=LNY&background=0284c7&color=fff&size=200&bold=true'">
                 <div>
-                    <h2>📊 ระบบจัดการธุรกิจ & บัญชีอัตโนมัติ (Google Sheets)</h2>
-                    <p>เลือกคลิกแท็บ 1–7 ด้านล่างเพื่อสลับดูตารางและแดชบอร์ดของแต่ละระบบ</p>
+                    <span class="welcome-badge">✨ LNY Digital Solution — บริการครบวงจรด้านดิจิทัล</span>
+                </div>
+                <h1 class="welcome-title">LNY Digital Solution</h1>
+                <p class="welcome-desc">
+                    รับออกแบบและพัฒนาระบบงานดิจิทัลครบวงจร ทั้ง <strong>ระบบบัญชี-ภาษีและจัดการธุรกิจบน Google Sheets</strong>,
+                    <strong>พัฒนา Web App & Landing Page</strong>, <strong>ออกแบบการ์ดเชิญออนไลน์ (E-Card) ครบทุกโอกาส</strong>
+                    พร้อมลิงก์แผนที่และส่งผ่าน LINE ได้ทันที รวมถึง <strong>รับจัดหน้าและจัดรูปเล่ม E-Book (EPUB / PDF)</strong>
+                    งานละเอียด ใช้งานง่าย ส่งงานตรงเวลา
+                </p>
+
+                <div class="welcome-guide-box">
+                    👈 สนใจดูตัวอย่างผลงานประเภทไหน คลิกเลือกที่แถบเมนูด้านซ้ายมือได้เลยครับ
+                </div>
+
+                <div class="welcome-actions">
+                    <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-hero-primary">
+                        ⚡ ดูโปรไฟล์และสั่งจ้างงานผ่าน Fastwork
+                    </a>
                 </div>
             </div>
 
-            <div class="sheets-container">
-                <div class="sheets-tabs">
-                    <button class="tab-btn active" onclick="switchSheet(0, this)">1. บัญชี & ภาษี</button>
-                    <button class="tab-btn" onclick="switchSheet(1, this)">2. ระบบขาย POS</button>
-                    <button class="tab-btn" onclick="switchSheet(2, this)">3. HR & เงินเดือน</button>
-                    <button class="tab-btn" onclick="switchSheet(3, this)">4. สูตรอาหาร BOM V.1</button>
-                    <button class="tab-btn" onclick="switchSheet(4, this)">5. สูตรอาหาร BOM V.2</button>
-                    <button class="tab-btn" onclick="switchSheet(5, this)">6. ใบเสนอราคา/VAT</button>
-                    <button class="tab-btn" onclick="switchSheet(6, this)">7. ติดตามลูกค้า CRM</button>
-                </div>
-
-                <div class="sheet-bar">
+            <!-- 4 Service Pillars Summary -->
+            <div class="services-overview-grid">
+                <div class="service-pillar" onclick="toggleCategory('sheets')">
                     <div>
-                        <h3 id="sheet-title">LNY Tax & Bookkeeping — ระบบบันทึกรายรับ-รายจ่ายและสรุปภาษีอัตโนมัติ</h3>
-                        <span id="sheet-desc">กดสลับแท็บย่อยด้านล่างตารางเพื่อดู Dashboard สรุปยอดรายเดือน</span>
+                        <div class="pillar-icon">📊</div>
+                        <div class="pillar-title">ระบบ Google Sheets อัตโนมัติ</div>
+                        <div class="pillar-text">เทมเพลตบัญชีรายรับ-รายจ่าย ภาษี ภ.พ.30 / 50 ทวิ ระบบ POS ใบเสนอราคา และ HR เงินเดือน พร้อมแดชบอร์ดสรุปผล</div>
                     </div>
-                    <a href="https://fastwork.com/user/2patps" target="_blank" class="btn btn-blue" style="flex: unset; padding: 8px 16px;">🛒 สั่งทำชีตแบบนี้</a>
+                    <div class="pillar-link">เปิดดู 7 ตัวอย่างระบบ →</div>
                 </div>
 
-                <div class="iframe-box">
-                    <iframe id="sheet-frame" src="https://docs.google.com/spreadsheets/d/12ZaV_uIpnC4KaJLatiKx8mm2ZLByuayKPvBz6pS82oU/preview"></iframe>
-                    <div class="lock-tag">🔒 โหมดแสดงตัวอย่าง — สงวนสิทธิ์การดาวน์โหลดและคัดลอกสูตร</div>
+                <div class="service-pillar" onclick="toggleCategory('webapp')">
+                    <div>
+                        <div class="pillar-icon">🌐</div>
+                        <div class="pillar-title">พัฒนา Web App & เว็บไซต์</div>
+                        <div class="pillar-text">สร้างเว็บแอปพลิเคชัน เว็บแนะนำบริการ และระบบเครื่องมือออนไลน์ รองรับทั้งมือถือและคอมพิวเตอร์</div>
+                    </div>
+                    <div class="pillar-link">เปิดดู 3 ตัวอย่างเว็บแอป →</div>
+                </div>
+
+                <div class="service-pillar" onclick="toggleCategory('ecard')">
+                    <div>
+                        <div class="pillar-icon">💌</div>
+                        <div class="pillar-title">ออกแบบการ์ดเชิญ E-Card</div>
+                        <div class="pillar-text">การ์ดเชิญออนไลน์ครบทุกโอกาส งานบวช รับปริญญา วันเกิด ปีใหม่ และงานพิธีต่างๆ กดดูแผนที่และส่งทาง LINE ได้ทันที</div>
+                    </div>
+                    <div class="pillar-link">เปิดดู 5 รูปแบบการ์ดเชิญ →</div>
+                </div>
+
+                <div class="service-pillar" onclick="window.open('https://fastwork.com/user/2patps', '_blank', 'noopener,noreferrer')">
+                    <div>
+                        <div class="pillar-icon">📘</div>
+                        <div class="pillar-title">จัดหน้าหนังสือ E-Book (EPUB/PDF)</div>
+                        <div class="pillar-text">รับจัดหน้าหนังสือ นิยาย และคู่มือสำหรับวางขายบน MEB, Naiin และแพลตฟอร์มออนไลน์ จัดระเบียบสารบัญสวยงาม</div>
+                    </div>
+                    <div class="pillar-link">สอบถามรายละเอียดบน Fastwork →</div>
                 </div>
             </div>
         </section>
 
-        <!-- หมวดที่ 2: ตัวอย่าง Web App -->
-        <section id="panel-webapp" class="panel">
-            <div class="panel-header">
-                <div>
-                    <h2>🌐 ตัวอย่างผลงานพัฒนาเว็บไซต์ & Web Application</h2>
-                    <p>กดปุ่ม "ทดลองเล่นเว็บจริง" เพื่อเปิดดูการทำงานบนหน้าเว็บจริงได้ทันที</p>
+        <!-- ================= 2. GOOGLE SHEETS SECTION ================= -->
+        <section class="view-section" id="view-sheets">
+            <div class="section-header-bar">
+                <div class="section-title-group">
+                    <h2>📊 ระบบบัญชีและการจัดการธุรกิจ Google Sheets (7 ระบบ)</h2>
+                    <p>ออกแบบสูตรคำนวณอัตโนมัติ พร้อมหน้า Dashboard สรุปผล ใช้งานได้ทันทีทั้งบนคอมพิวเตอร์และมือถือ</p>
                 </div>
+                <button class="btn-back-home" onclick="showHome()">🏠 กลับหน้าหลัก</button>
             </div>
 
-            <div class="grid">
-                <div class="card">
+            <div class="cards-grid">
+                <div class="work-card" id="sheet-tax">
                     <div>
-                        <span class="card-tag">Web Portal & Calculator</span>
-                        <h3>Demo Insurance Portal</h3>
-                        <p>เว็บไซต์ศูนย์รวมข้อมูลประกันภัย พร้อมระบบคำนวณเบี้ยอัตโนมัติ คลังโบรชัวร์ PDF และปุ่มเชื่อมต่อ LINE OA</p>
+                        <span class="card-tag">Tax & Bookkeeping</span>
+                        <h3>ระบบบัญชีรายรับ-รายจ่าย & ภาษี Fastwork</h3>
+                        <p>บันทึกเงินได้ 40(2)/40(6)/40(8) คำนวณ VAT ภ.พ.30 ภาษีหัก ณ ที่จ่าย 50 ทวิ และประมาณการ ภ.ง.ด.90 อัตโนมัติ</p>
                     </div>
-                    <div class="card-btns">
-                        <a href="https://banjonk.github.io/Demo-Insurance-Portal/" target="_blank" class="btn btn-blue">▶️ ทดลองเล่นเว็บจริง</a>
-                        <a href="https://fastwork.com/user/2patps" target="_blank" class="btn btn-gray">🛒 สั่งทำเว็บนี้</a>
+                    <div class="card-actions">
+                        <a href="https://docs.google.com/spreadsheets/d/12ZaV_uIpnC4KaJLatiKx8mm2ZLByuayKPvBz6pS82oU/edit" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูตัวอย่าง</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำระบบ</a>
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="work-card" id="sheet-pos">
                     <div>
-                        <span class="card-tag">Auto-Update & Affiliate</span>
+                        <span class="card-tag">POS & Inventory</span>
+                        <h3>ระบบขายหน้าร้าน POS & ตัดสต็อกสินค้า</h3>
+                        <p>บันทึกยอดขายหน้าร้าน คำนวณต้นทุน กำไรขั้นต้น ภาษี VAT และแจ้งเตือนสินค้าใกล้หมดอัตโนมัติ</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://docs.google.com/spreadsheets/d/12SmwduCPF2Ir5VD6jsg3lN_6DIwc0S_c9CWRwCDiWss/edit" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูตัวอย่าง</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำระบบ</a>
+                    </div>
+                </div>
+
+                <div class="work-card" id="sheet-quote">
+                    <div>
+                        <span class="card-tag">Quotation & Invoice</span>
+                        <h3>ระบบออกใบเสนอราคา / ใบแจ้งหนี้ / ใบกำกับภาษี</h3>
+                        <p>สร้างเอกสารพร้อมคำนวณ VAT 7% หัก ณ ที่จ่าย 3% แปลงยอดเงินเป็นตัวอักษรไทย และเก็บประวัติการวางบิล</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://docs.google.com/spreadsheets/d/1_H88V_w_NYhiFdhq8B63arUMFrj28IF_JVjh8vXLdvE/edit" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูตัวอย่าง</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำระบบ</a>
+                    </div>
+                </div>
+
+                <div class="work-card" id="sheet-hr">
+                    <div>
+                        <span class="card-tag">HR & Payroll</span>
+                        <h3>ระบบจัดการพนักงาน & คำนวณเงินเดือนอัตโนมัติ</h3>
+                        <p>ทะเบียนประวัติพนักงาน บันทึกเวลาทำงาน OT เบี้ยขยัน ประกันสังคม 5% และสรุปยอดจ่ายสุทธิแยกตามแผนก</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://docs.google.com/spreadsheets/d/1d6yu7Z2-tCi3hgse5gZuu7O_-QfSdJP78GnG6Rx8kkA/edit" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูตัวอย่าง</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำระบบ</a>
+                    </div>
+                </div>
+
+                <div class="work-card" id="sheet-crm">
+                    <div>
+                        <span class="card-tag">CRM & Sales Pipeline</span>
+                        <h3>ระบบฐานข้อมูลลูกค้า & ติดตามการขาย (CRM)</h3>
+                        <p>บริหารรายชื่อลูกค้า แบ่งระดับ Tier ติดตามสถานะดีลการขาย และแจ้งเตือนวันนัดติดตามผลอัตโนมัติ</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://docs.google.com/spreadsheets/d/11ilmQXQubOgzHotsGwQpvctUCkJPqTyvpfN4JjfGomQ/edit" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูตัวอย่าง</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำระบบ</a>
+                    </div>
+                </div>
+
+                <div class="work-card" id="sheet-bom">
+                    <div>
+                        <span class="card-tag">Recipe & BOM Costing</span>
+                        <h3>ระบบคำนวณต้นทุนการผลิตและตั้งราคาขาย (BOM)</h3>
+                        <p>คำนวณต้นทุนวัตถุดิบต่อหน่วยย่อย หัก Yield % และวิเคราะห์อัตรากำไรขั้นต้น (GP%) สำหรับร้านอาหารและสินค้าผลิต</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://docs.google.com/spreadsheets/d/1tMjExdw0yvsQ-AQirm4MQfyIcivBoYRWNZS5yEq6GwA/edit" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูตัวอย่าง</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำระบบ</a>
+                    </div>
+                </div>
+
+                <div class="work-card" id="sheet-stock">
+                    <div>
+                        <span class="card-tag">Stock Control</span>
+                        <h3>ระบบคุมสต็อกสินค้าและประเมินมูลค่าคงคลัง</h3>
+                        <p>ติดตามยอดรับเข้า-จ่ายออก และคำนวณมูลค่าสินค้าคงเหลือในคลังแบบเรียลไทม์</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://docs.google.com/spreadsheets/d/1e9XtxT9LUfXb6ipTwU7iOayFR1tiqw-zz4T5lLqMx8Y/edit" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูตัวอย่าง</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำระบบ</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. WEB APP SECTION ================= -->
+        <section class="view-section" id="view-webapp">
+            <div class="section-header-bar">
+                <div class="section-title-group">
+                    <h2>🌐 ตัวอย่างผลงานพัฒนา Web App & เว็บไซต์ (3 ระบบ)</h2>
+                    <p>ออกแบบและพัฒนาเว็บแอปพลิเคชันที่โหลดเร็ว รองรับมือถือ (Responsive) และเชื่อมต่อระบบอัตโนมัติ</p>
+                </div>
+                <button class="btn-back-home" onclick="showHome()">🏠 กลับหน้าหลัก</button>
+            </div>
+
+            <div class="cards-grid">
+                <div class="work-card" id="web-insurance">
+                    <div>
+                        <span class="card-tag">Web Application</span>
+                        <h3>LNY Insurance Advisor</h3>
+                        <p>เว็บแอปพลิเคชันแนะนำข้อมูลและวางแผนประกันภัย ใช้งานง่าย รองรับการเปิดดูข้อมูลผ่านมือถือ</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://banjonk.github.io/LNY-Insurance-Advisor/" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูเว็บไซต์</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำเว็บ</a>
+                    </div>
+                </div>
+
+                <div class="work-card" id="web-movie">
+                    <div>
+                        <span class="card-tag">Portal & Content Web</span>
                         <h3>LNY Movie Radar</h3>
-                        <p>เว็บแอปพลิเคชันแนะนำภาพยนตร์ จัดหมวดหมู่อัตโนมัติ พร้อมระบบเชื่อมต่อลิงก์สร้างรายได้ Affiliate</p>
+                        <p>แพลตฟอร์มแนะนำภาพยนตร์และความบันเทิง จัดหมวดหมู่ค้นหาง่าย พร้อมระบบอัปเดตข้อมูลอัตโนมัติ</p>
                     </div>
-                    <div class="card-btns">
-                        <a href="https://banjonk.github.io/LNY-Movie-Radar/" target="_blank" class="btn btn-blue">▶️ ทดลองเล่นเว็บจริง</a>
-                        <a href="https://fastwork.com/user/2patps" target="_blank" class="btn btn-gray">🛒 สั่งทำเว็บนี้</a>
+                    <div class="card-actions">
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ ดูรายละเอียด</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำเว็บ</a>
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="work-card" id="web-tools">
                     <div>
-                        <span class="card-tag">Utility & Web Tools</span>
-                        <h3>Web Tool Hub</h3>
-                        <p>ศูนย์รวมเครื่องมือออนไลน์สารพัดประโยชน์ ใช้งานผ่านเบราว์เซอร์ได้ทันที โหลดไว รองรับทั้งมือถือและคอมฯ</p>
+                        <span class="card-tag">Utility Web App</span>
+                        <h3>WebToolsHub ศูนย์รวมเครื่องมือออนไลน์</h3>
+                        <p>เว็บแอปพลิเคชันรวมเครื่องมือช่วยทำงานดิจิทัล ใช้งานผ่านเบราว์เซอร์ได้ทันทีโดยไม่ต้องติดตั้งโปรแกรม</p>
                     </div>
-                    <div class="card-btns">
-                        <a href="https://banjonk.github.io/Web-Tool-Hub/" target="_blank" class="btn btn-blue">▶️ ทดลองเล่นเว็บจริง</a>
-                        <a href="https://fastwork.com/user/2patps" target="_blank" class="btn btn-gray">🛒 สั่งทำเว็บนี้</a>
+                    <div class="card-actions">
+                        <a href="https://nacadoy2j.github.io/webtoolshub/" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูเว็บไซต์</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำเว็บ</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- หมวดที่ 3: การ์ดเชิญ E-Card -->
-        <section id="panel-ecard" class="panel">
-            <div class="panel-header">
-                <div>
+        <!-- ================= 4. E-CARD SECTION ================= -->
+        <section class="view-section" id="view-ecard">
+            <div class="section-header-bar">
+                <div class="section-title-group">
                     <h2>💌 บริการออกแบบการ์ดเชิญออนไลน์ & E-Card ครบทุกโอกาส</h2>
-                    <p>เลือกเปิดดูตัวอย่างการ์ดแต่ละเทศกาลได้ทันที มีทั้งแบบปกติและแบบเต็มจอ (Fullscreen)</p>
+                    <p>เลือกเปิดดูตัวอย่างการ์ดแต่ละประเภทได้ทันที (มีทั้งแบบปกติและแบบเต็มจอ Fullscreen)</p>
                 </div>
+                <button class="btn-back-home" onclick="showHome()">🏠 กลับหน้าหลัก</button>
             </div>
 
-            <div class="grid">
-                <div class="card">
+            <div class="cards-grid">
+                <div class="work-card" id="card-ordination">
                     <div>
                         <span class="card-tag">Ordination</span>
                         <h3>การ์ดงานอุปสมบท (Ordination)</h3>
-                        <p>การ์ดเชิญร่วมงานบวชออนไลน์ ดีไซน์ไทยร่วมสมัย ใส่กำหนดการพิธีการ แผนที่วัด และรายชื่อเจ้าภาพ</p>
+                        <p>การ์ดเชิญร่วมงานบวชออนไลน์ ดีไซน์ร่วมสมัย ใส่กำหนดการพิธีงาน แผนที่วัด และรายชื่อเจ้าภาพ</p>
                     </div>
-                    <div class="card-btns">
-                        <a href="ecards/ordination/index.html" target="_blank" class="btn btn-blue">▶️ เปิดดูตัวอย่าง</a>
-                        <a href="https://fastwork.com/user/2patps" target="_blank" class="btn btn-gray">🛒 สั่งทำการ์ด</a>
+                    <div class="card-actions">
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูตัวอย่าง</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำการ์ด</a>
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="work-card" id="card-graduation">
                     <div>
                         <span class="card-tag">Graduation (2 รูปแบบ)</span>
                         <h3>การ์ดแสดงความยินดีจบการศึกษา</h3>
-                        <p>ใส่รูปถ่ายบัณฑิต กำหนดการวันซ้อม-วันรับจริง และจุดนัดพบ เลือกชมได้ทั้ง 2 รูปแบบ</p>
+                        <p>ใส่รูปถ่ายบัณฑิต กำหนดการวันซ้อม-วันรับจริง และจุดนัดพบ เลือกได้ทั้ง 2 รูปแบบ</p>
                     </div>
-                    <div class="card-btns">
-                        <a href="ecards/graduation/index.html" target="_blank" class="btn btn-blue">▶️ แบบปกติ</a>
-                        <a href="ecards/graduation-fullscreen/index.html" target="_blank" class="btn btn-blue">▶️ แบบเต็มจอ</a>
+                    <div class="card-actions">
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ แบบปกติ</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ แบบเต็มจอ</a>
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="work-card" id="card-birthday">
                     <div>
                         <span class="card-tag">Birthday</span>
                         <h3>การ์ดเชิญงานวันเกิด (Birthday)</h3>
-                        <p>การ์ดอวยพรและเชิญร่วมงานวันเกิด สีสันสดใส พร้อมแอนิเมชันและปุ่มกดยืนยันเข้าร่วมงาน</p>
+                        <p>การ์ดอวยพรและเชิญร่วมงานวันเกิด สีสันสดใส พร้อมปุ่มกดยืนยันการมาร่วมงาน</p>
                     </div>
-                    <div class="card-btns">
-                        <a href="ecards/birthday/index.html" target="_blank" class="btn btn-blue">▶️ เปิดดูตัวอย่าง</a>
-                        <a href="https://fastwork.com/user/2patps" target="_blank" class="btn btn-gray">🛒 สั่งทำการ์ด</a>
+                    <div class="card-actions">
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูตัวอย่าง</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำการ์ด</a>
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="work-card" id="card-newyear">
                     <div>
                         <span class="card-tag">New Year (2 รูปแบบ)</span>
                         <h3>การ์ดอวยพรปีใหม่</h3>
                         <p>การ์ดส่งความสุขเทศกาลปีใหม่สำหรับองค์กรและบุคคล มีให้เลือกทั้งแบบปกติและแบบเต็มจอ</p>
                     </div>
-                    <div class="card-btns">
-                        <a href="ecards/newyear/index.html" target="_blank" class="btn btn-blue">▶️ แบบปกติ</a>
-                        <a href="ecards/newyear-fullscreen/index.html" target="_blank" class="btn btn-blue">▶️ แบบเต็มจอ</a>
+                    <div class="card-actions">
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ แบบปกติ</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ แบบเต็มจอ</a>
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="work-card" id="card-memorial">
                     <div>
                         <span class="card-tag">Memorial</span>
                         <h3>การ์ดกำหนดการงานศพ (Memorial)</h3>
                         <p>การ์ดแจ้งข่าวและกำหนดการพิธีสวดอภิธรรม ดีไซน์สุภาพ เรียบร้อย ส่งแจ้งญาติมิตรผ่าน LINE ได้รวดเร็ว</p>
                     </div>
-                    <div class="card-btns">
-                        <a href="ecards/memorial/index.html" target="_blank" class="btn btn-blue">▶️ เปิดดูตัวอย่าง</a>
-                        <a href="https://fastwork.com/user/2patps" target="_blank" class="btn btn-gray">🛒 สั่งทำการ์ด</a>
+                    <div class="card-actions">
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-demo">↗ เปิดดูตัวอย่าง</a>
+                        <a href="https://fastwork.com/user/2patps" target="_blank" rel="noopener noreferrer" class="btn-order">⚡ สั่งทำการ์ด</a>
                     </div>
                 </div>
             </div>
         </section>
 
     </main>
-</div>
 
-<script>
-    // สลับหน้าหมวดหมู่หลักจากเมนูซ้าย
-    function switchPanel(panelId, btnElement) {
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(panelId).classList.add('active');
-        btnElement.classList.add('active');
-    }
-
-    // ข้อมูล Google Sheets ทั้ง 7 ระบบ
-    const sheetsData = [
-        {
-            title: "LNY Tax & Bookkeeping — ระบบบันทึกรายรับ-รายจ่ายและสรุปภาษีอัตโนมัติ",
-            desc: "เหมาะสำหรับฟรีแลนซ์และร้านค้า สรุปกำไร-ขาดทุนรายเดือน พร้อมคำนวณภาษีเบื้องต้น",
-            url: "https://docs.google.com/spreadsheets/d/12ZaV_uIpnC4KaJLatiKx8mm2ZLByuayKPvBz6pS82oU/preview"
-        },
-        {
-            title: "LNY Smart POS & Account — ระบบขายหน้าร้าน ตัดสต็อก และสรุปบัญชี",
-            desc: "บันทึกยอดขายรายวัน เช็กสต็อกสินค้าคงเหลือ และออกรายงานสรุปยอดอัตโนมัติ",
-            url: "https://docs.google.com/spreadsheets/d/12SmwduCPF2Ir5VD6jsg3lN_6DIwc0S_c9CWRwCDiWss/preview"
-        },
-        {
-            title: "LNY Smart HR & Payroll — ระบบจัดการพนักงานและคำนวณเงินเดือนอัตโนมัติ",
-            desc: "บันทึกเวลาทำงาน คำนวณโอที ประกันสังคม ภาษีหัก ณ ที่จ่าย และออกสลิปเงินเดือน",
-            url: "https://docs.google.com/spreadsheets/d/1d6yu7Z2-tCi3hgse5gZuu7O_-QfSdJP78GnG6Rx8kkA/preview"
-        },
-        {
-            title: "LNY Smart Recipe & BOM Costing (V.1) — ระบบคำนวณต้นทุนสูตรอาหารและวัตถุดิบ",
-            desc: "คำนวณต้นทุนต่อจาน/ต่อชิ้น อัปเดตราคาวัตถุดิบอัตโนมัติ พร้อมคำนวณจุดคุ้มทุนและกำไร",
-            url: "https://docs.google.com/spreadsheets/d/1Aub0QGa97KDm4HEekgYZvuHXyNRl2MyQWOHsLlQnSQw/preview"
-        },
-        {
-            title: "LNY Smart Recipe & BOM Costing (V.2) — ระบบคำนวณต้นทุนการผลิตขั้นสูง",
-            desc: "เวอร์ชันอัปเกรด รองรับการคำนวณวัตถุดิบแฝง ค่าบรรจุภัณฑ์ และตั้งราคาขายหลายระดับ",
-            url: "https://docs.google.com/spreadsheets/d/1tMjExdw0yvsQ-AQirm4MQfyIcivBoYRWNZS5yEq6GwA/preview"
-        },
-        {
-            title: "LNY Smart Quotation & Invoice — ระบบออกใบเสนอราคา ใบแจ้งหนี้ และคำนวณ VAT",
-            desc: "ดึงฐานข้อมูลลูกค้าและสินค้าอัตโนมัติ คำนวณ VAT 7% หัก ณ ที่จ่าย และแปลงตัวเลขเป็นตัวอักษรไทย",
-            url: "https://docs.google.com/spreadsheets/d/1_H88V_w_NYhiFdhq8B63arUMFrj28IF_JVjh8vXLdvE/preview"
-        },
-        {
-            title: "LNY Smart CRM Sales Pipeline — ระบบติดตามลูกค้าและบริหารทีมขาย",
-            desc: "ติดตามสถานะลูกค้าแต่ละราย วิเคราะห์โอกาสปิดการขาย และแสดงกราฟยอดขายรายบุคคล",
-            url: "https://docs.google.com/spreadsheets/d/11ilmQXQubOgzHotsGwQpvctUCkJPqTyvpfN4JjfGomQ/preview"
+    <script>
+        function clearAllActiveStates() {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.sub-btn').forEach(btn => btn.classList.remove('active-sub'));
+            document.querySelectorAll('.work-card').forEach(card => card.classList.remove('highlighted-card'));
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active-view'));
         }
-    ];
 
-    function switchSheet(index, btnElement) {
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        btnElement.classList.add('active');
-        document.getElementById('sheet-title').innerText = sheetsData[index].title;
-        document.getElementById('sheet-desc').innerText = sheetsData[index].desc;
-        document.getElementById('sheet-frame').src = sheetsData[index].url;
-    }
-
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'u')) {
-            e.preventDefault();
+        // เปิดหน้าหลัก (ภาพรวมแบรนด์)
+        function showHome() {
+            clearAllActiveStates();
+            document.getElementById('btn-home').classList.add('active');
+            document.getElementById('view-home').classList.add('active-view');
+            closeMobileSidebar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-    });
-</script>
+
+        // กดหมวดหลักด้านซ้าย -> กางดรอปดาวน์ + แสดงหมวดนั้นด้านขวา
+        function toggleCategory(cat) {
+            const btn = document.getElementById('btn-' + cat);
+            const sub = document.getElementById('sub-' + cat);
+            const isAlreadyOpen = sub.classList.contains('open');
+
+            // ปิดดรอปดาวน์หมวดอื่น
+            document.querySelectorAll('.submenu').forEach(s => s.classList.remove('open'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('open'));
+
+            // เปิดดรอปดาวน์หมวดที่คลิก (ถ้าเดิมเปิดอยู่และกดซ้ำให้สลับได้ แต่ยังคงหน้าเนื้อหาไว้)
+            if (!isAlreadyOpen) {
+                sub.classList.add('open');
+                btn.classList.add('open');
+            }
+
+            clearAllActiveStates();
+            btn.classList.add('active');
+            document.getElementById('view-' + cat).classList.add('active-view');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // กดเลือกรายการย่อยในดรอปดาวน์ -> เปิดหมวดนั้น + ไฮไลต์และเลื่อนไปหาการ์ดใบที่เลือก
+        function selectWork(cat, cardId, subBtnElement) {
+            clearAllActiveStates();
+
+            // คงสถานะปุ่มหลักและดรอปดาวน์เปิดไว้
+            const mainBtn = document.getElementById('btn-' + cat);
+            const subMenu = document.getElementById('sub-' + cat);
+            mainBtn.classList.add('active', 'open');
+            subMenu.classList.add('open');
+
+            if (subBtnElement) {
+                subBtnElement.classList.add('active-sub');
+            }
+
+            // แสดงหมวดหมู่ด้านขวา
+            document.getElementById('view-' + cat).classList.add('active-view');
+
+            // ไฮไลต์การ์ดใบที่เลือก
+            const targetCard = document.getElementById(cardId);
+            if (targetCard) {
+                targetCard.classList.add('highlighted-card');
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            closeMobileSidebar();
+        }
+
+        function toggleMobileSidebar() {
+            document.getElementById('sidebar').classList.toggle('mobile-open');
+        }
+
+        function closeMobileSidebar() {
+            document.getElementById('sidebar').classList.remove('mobile-open');
+        }
+    </script>
 </body>
 </html>
