@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ขอแสดงความยินดีกับบัณฑิตใหม่ Congratulations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, html {
+      width: 100%; height: 100%; background-color: #050a14;
+      font-family: 'Prompt', sans-serif; overflow: hidden; user-select: none;
+    }
+
+    /* 1. หน้าเปิดโชว์รูปบัณฑิตเต็มจอ + ปุ่มกดเข้าชม */
+    #introScreen {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding: 40px 24px 64px 24px;
+      z-index: 100; transition: opacity 0.8s ease;
+    }
+    .intro-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; filter: brightness(0.75); z-index: -1;
+    }
+    .intro-gradient {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(5,10,20,0.15) 0%, rgba(5,10,20,0.88) 100%);
+      z-index: -1;
+    }
+    .intro-badge {
+      color: #ffd166; font-size: 1rem; font-weight: 700; letter-spacing: 2px;
+      text-shadow: 0 2px 6px #000; margin-bottom: 6px;
+    }
+    .intro-title {
+      color: #ffffff; font-size: 1.75rem; font-weight: 700; text-align: center;
+      text-shadow: 0 2px 8px #000; margin-bottom: 22px; line-height: 1.4;
+    }
+    .btn-start {
+      background: linear-gradient(135deg, #f6d365 0%, #d4af37 100%);
+      color: #081224; border: none; padding: 16px 36px;
+      font-size: 1.15rem; font-weight: 700; font-family: 'Prompt', sans-serif;
+      border-radius: 50px; cursor: pointer;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.85);
+      animation: pulseGlow 1.8s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(212, 175, 55, 0.75); }
+      50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(212, 175, 55, 1); }
+    }
+
+    /* 2. พื้นที่แสดงสไลด์ภาพเต็มจอ */
+    #storyStage {
+      position: relative; width: 100%; height: 100%;
+      display: none; justify-content: center; align-items: center; background-color: #000;
+    }
+    #bgPhoto {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; filter: brightness(0.82);
+      transition: opacity 0.8s ease-in-out;
+      animation: slowZoom 8s infinite alternate ease-in-out;
+    }
+    @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+    #floatingCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+
+    /* 3. ข้อความซ้อนหน้าภาพแบบมีเงาคมชัด */
+    .overlay-content { position: relative; z-index: 20; text-align: center; padding: 24px; max-width: 92%; }
+    .headline-text {
+      font-size: 2rem; font-weight: 700; color: #ffd166;
+      text-shadow: 0 2px 4px #000000, 0 0 14px rgba(0, 0, 0, 0.95);
+      margin-bottom: 14px;
+    }
+    .caption-text {
+      font-size: 1.4rem; font-weight: 600; color: #ffffff; line-height: 1.65;
+      text-shadow: 2px 2px 4px #000000, -1px -1px 3px #000000, 0 4px 12px rgba(0, 0, 0, 0.95);
+      white-space: pre-line;
+    }
+
+    /* 4. ปุ่มท้ายสไลด์ (ปักหมุดจุดถ่ายรูป + ดูอีกครั้ง) */
+    #endControls {
+      display: none; position: absolute; bottom: 42px; left: 50%;
+      transform: translateX(-50%); z-index: 30;
+      flex-direction: column; gap: 10px; align-items: center; width: 85%;
+    }
+    .btn-map {
+      background: linear-gradient(135deg, #f6d365 0%, #d4af37 100%);
+      color: #081224; text-decoration: none; padding: 12px 28px;
+      font-size: 1rem; font-weight: 700; border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.6);
+    }
+    .btn-replay {
+      background: rgba(10, 15, 28, 0.85); color: #ffffff;
+      border: 2px solid #ffd166; padding: 10px 26px;
+      font-size: 0.95rem; font-weight: 600; font-family: 'Prompt', sans-serif;
+      border-radius: 50px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <!-- 1. หน้าเปิดโชว์รูปบัณฑิตเต็มจอ (ใช้ภาพ A1.png) -->
+  <div id="introScreen">
+    <img class="intro-bg" src="A1.png" alt="ภาพปกบัณฑิต">
+    <div class="intro-gradient"></div>
+    <div class="intro-badge">CONGRATULATIONS</div>
+    <div class="intro-title">ขอแสดงความยินดีกับบัณฑิตใหม่<br>[ใส่ชื่อ-นามสกุล บัณฑิต]</div>
+    <button class="btn-start" onclick="startStory()">เปิดดูความสำเร็จ 🎓</button>
+  </div>
+
+  <!-- 2. หน้าจอแสดงสไลด์ภาพเต็มจอ -->
+  <div id="storyStage">
+    <img id="bgPhoto" src="A1.png" alt="Graduation Photo">
+    <canvas id="floatingCanvas"></canvas>
+
+    <div class="overlay-content">
+      <div id="headlineBox" class="headline-text"></div>
+      <div id="captionBox" class="caption-text"></div>
+    </div>
+
+    <div id="endControls">
+      <a href="https://maps.google.com/?q=มหาวิทยาลัยสุโขทัยธรรมาธิราช" target="_blank" class="btn-map">
+        ปักหมุดจุดนัดพบถ่ายรูป 📍
+      </a>
+      <button class="btn-replay" onclick="replayStory()">ดูอีกครั้ง 🎓</button>
+    </div>
+  </div>
+
+  <script>
+    // ตั้งค่าชุดสไลด์รูปภาพและข้อความบัณฑิตตรงนี้
+    const storySlides = [
+      {
+        image: "A1.png",
+        headline: "🎓 สำเร็จการศึกษา",
+        caption: "ความภาคภูมิใจของครอบครัว\n[ใส่ชื่อ-นามสกุล บัณฑิต]\nก้าวแรกสู่ความสำเร็จที่งดงาม"
+      },
+      {
+        image: "A2.png",
+        headline: "",
+        caption: "[ชื่อคณะ / สาขาวิชา]\n[ชื่อมหาวิทยาลัย]\nขอให้เส้นทางอนาคตสดใสและก้าวหน้า"
+      },
+      {
+        image: "A3.png",
+        headline: "เชิญร่วมถ่ายภาพแสดงความยินดี",
+        caption: "วันรับจริง : [XX เดือน 2569]\nจุดนัดพบ : [หน้าตึกคณะ / ลานพระบรมรูป]\nโทร : [08X-XXX-XXXX]"
+      }
+    ];
+
+    let slideIndex = 0;
+    let slideTimer = null;
+    const music = document.getElementById("bgMusic");
+
+    function startStory() {
+      const intro = document.getElementById("introScreen");
+      const stage = document.getElementById("storyStage");
+      music.volume = 0.9;
+      music.play().catch(() => {});
+
+      intro.style.opacity = "0";
+      setTimeout(() => {
+        intro.style.display = "none";
+        stage.style.display = "flex";
+        showSlide(0);
+        startAutoPlay();
+      }, 700);
+    }
+
+    function showSlide(index) {
+      const slide = storySlides[index];
+      const imgEl = document.getElementById("bgPhoto");
+      const headEl = document.getElementById("headlineBox");
+      const capEl = document.getElementById("captionBox");
+      const endControls = document.getElementById("endControls");
+
+      imgEl.style.opacity = "0";
+      setTimeout(() => {
+        imgEl.src = slide.image;
+        imgEl.style.opacity = "1";
+        headEl.innerText = slide.headline;
+        capEl.innerText = slide.caption;
+        endControls.style.display = (index === storySlides.length - 1) ? "flex" : "none";
+      }, 300);
+    }
+
+    function startAutoPlay() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        if (slideIndex < storySlides.length - 1) {
+          slideIndex++;
+          showSlide(slideIndex);
+        } else {
+          clearInterval(slideTimer);
+        }
+      }, 4500);
+    }
+
+    function replayStory() {
+      slideIndex = 0;
+      showSlide(0);
+      startAutoPlay();
+    }
+
+    // เอฟเฟกต์หมวกบัณฑิตและประกายดาวลอย
+    const canvas = document.getElementById("floatingCanvas");
+    const ctx = canvas.getContext("2d");
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const icons = ["🎓", "✨", "🎉", "⭐"];
+    let floaters = Array.from({ length: 24 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 14 + 15,
+      speedY: Math.random() * 1.2 + 0.6,
+      drift: (Math.random() - 0.5) * 0.8,
+      icon: icons[Math.floor(Math.random() * icons.length)]
+    }));
+
+    function animateFloaters() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      floaters.forEach(f => {
+        ctx.font = `${f.size}px Arial`;
+        ctx.fillText(f.icon, f.x, f.y);
+        f.y -= f.speedY; f.x += f.drift;
+        if (f.y < -30) { f.y = canvas.height + 20; f.x = Math.random() * canvas.width; }
+      });
+      requestAnimationFrame(animateFloaters);
+    }
+    animateFloaters();
+  </script>
+</body>
+</html>
