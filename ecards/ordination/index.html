@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ขอเรียนเชิญร่วมอนุโมทนาบุญงานอุปสมบท</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Srisakdi:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(135deg, #fdf8e8 0%, #f5e6c4 100%);
+      color: #4a3511;
+      font-family: 'Sarabun', sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; padding: 20px;
+    }
+    .card-container {
+      background: #fffdf7; border: 2px solid #d4af37;
+      box-shadow: 0 12px 35px rgba(138, 102, 24, 0.22);
+      max-width: 500px; width: 100%; padding: 28px 22px;
+      text-align: center; border-radius: 12px;
+    }
+    .card-inner { border: 1px solid #e6c86e; border-radius: 8px; padding: 26px 18px; }
+    .sub-header { font-size: 1rem; color: #8c6218; font-weight: 600; margin-bottom: 6px; }
+    .main-header { font-family: 'Srisakdi', cursive; font-size: 1.9rem; color: #b58316; margin-bottom: 18px; }
+    .photo-frame {
+      width: 175px; height: 215px; margin: 0 auto 18px auto;
+      border: 3px solid #d4af37; border-radius: 10px; padding: 4px; background-color: #fff8e6;
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+    .nak-name { font-size: 1.55rem; font-weight: 700; color: #7a4f08; margin-bottom: 6px; }
+    .parents-name { font-size: 0.98rem; color: #5c4318; line-height: 1.6; margin-bottom: 18px; }
+    .divider { width: 65%; height: 1px; background: linear-gradient(90deg, transparent, #d4af37, transparent); margin: 16px auto; }
+    .schedule-box {
+      text-align: left; background-color: #fbf4df; border-left: 4px solid #d4af37;
+      padding: 15px 16px; border-radius: 6px; margin: 16px 0; line-height: 1.75; font-size: 0.98rem;
+    }
+    .schedule-box strong { color: #8c5a08; }
+    .location-text { font-size: 1.02rem; margin-top: 14px; line-height: 1.6; }
+    .btn-map {
+      display: inline-block; margin-top: 18px; padding: 11px 24px;
+      background: linear-gradient(135deg, #d4af37 0%, #b58316 100%);
+      color: #ffffff; text-decoration: none; font-weight: 600; border-radius: 50px; font-size: 0.95rem;
+    }
+    .footer-note { margin-top: 22px; font-size: 0.92rem; color: #7d6232; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="card-inner">
+      <div class="sub-header">ขอเรียนเชิญร่วมอนุโมทนาบุญ</div>
+      <div class="main-header">งานอุปสมบท</div>
+      <div class="photo-frame"><img src="nak.png" alt="ภาพนาค"></div>
+      <div class="nak-name">นาย[ใส่ชื่อ-นามสกุล นาค]</div>
+      <div class="parents-name">บุตร คุณพ่อ[ชื่อบิดา] - คุณแม่[ชื่อมารดา]</div>
+      <div class="divider"></div>
+      <div class="schedule-box">
+        <p><strong>วัน[เสาร์]ที่ [XX] [เดือน] พ.ศ. 2569</strong></p>
+        <p>• เวลา 09.00 น. พิธีปลงผมนาค</p>
+        <p>• เวลา 15.00 น. พิธีทำขวัญนาค</p>
+        <br>
+        <p><strong>วัน[อาทิตย์]ที่ [XX] [เดือน] พ.ศ. 2569</strong></p>
+        <p>• เวลา 07.30 น. แห่นาครอบพระอุโบสถ</p>
+        <p>• เวลา 09.00 น. พิธีอุปสมบท ณ พระอุโบสถ</p>
+        <p>• เวลา 11.00 น. ถวายภัตตาหารเพล และฉลองพระใหม่</p>
+      </div>
+      <div class="location-text">
+        ณ พัทธสีมา <strong>วัด[ใส่ชื่อวัด]</strong><br>
+        ตำบล[XXXX] อำเภอ[XXXX] จังหวัด[XXXX]
+      </div>
+      <a href="https://maps.google.com/?q=วัดสัตหีบ" target="_blank" class="btn-map">เปิดแผนที่นำทางไปวัด (Google Maps)</a>
+      <div class="footer-note">กราบเรียนเชิญด้วยความเคารพ<br>(ขออภัยหากมิได้มาเรียนเชิญด้วยตนเอง)</div>
+    </div>
+  </div>
+</body>
+</html>
