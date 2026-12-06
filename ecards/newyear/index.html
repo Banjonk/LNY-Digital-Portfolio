@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สวัสดีปีใหม่ Happy New Year 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #5c0000 0%, #1f0000 100%);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; padding: 20px; overflow-x: hidden; position: relative;
+    }
+    #nyCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .card-container {
+      background: rgba(45, 5, 5, 0.85);
+      backdrop-filter: blur(8px);
+      border: 2px solid #ffd166;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8);
+      max-width: 480px; width: 100%; padding: 34px 24px;
+      text-align: center; border-radius: 18px; position: relative; z-index: 2;
+    }
+    .year-tag {
+      font-size: 1rem; letter-spacing: 3px; color: #ffd166; font-weight: 600; margin-bottom: 6px;
+    }
+    .ny-title {
+      font-size: 2rem; font-weight: 700;
+      background: linear-gradient(90deg, #fff3b0, #ffd166, #ff9f1c);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .logo-frame {
+      width: 170px; height: 170px; margin: 0 auto 20px auto;
+      border-radius: 50%; border: 3px solid #ffd166; padding: 5px;
+      background-color: #2b0303; overflow: hidden;
+      box-shadow: 0 0 25px rgba(255, 209, 102, 0.45);
+    }
+    .logo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .wish-box {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 12px; padding: 18px; font-size: 1.02rem; line-height: 1.8;
+      color: #fff8eb; margin-bottom: 22px;
+    }
+    .sender-box { font-size: 1.05rem; font-weight: 600; color: #ffd166; }
+  </style>
+</head>
+<body>
+  <canvas id="nyCanvas"></canvas>
+  <div class="card-container">
+    <div class="year-tag">HAPPY NEW YEAR 2027</div>
+    <div class="ny-title">สวัสดีปีใหม่ ๒๕๗๐</div>
+    <div class="logo-frame"><img src="logo.png" alt="โลโก้หรือภาพครอบครัว"></div>
+    <div class="wish-box">
+      ในวาระดิถีขึ้นปีใหม่นี้<br>
+      ขออาราธนาคุณพระศรีรัตนตรัยและสิ่งศักดิ์สิทธิ์<br>
+      โปรดดลบันดาลให้ท่านและครอบครัว<br>
+      ประสบแต่ความสุข ความเจริญ สุขภาพแข็งแรง<br>
+      ร่ำรวยมั่งคั่ง ตลอดปีและตลอดไป
+    </div>
+    <div class="sender-box">ด้วยความปรารถนาดีจาก<br>[ใส่ชื่อบริษัท / ชื่อครอบครัว / ชื่อผู้ส่ง]</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("nyCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    window.addEventListener("resize", () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    let sparks = [];
+    const palette = ["#ffd166", "#ff6b6b", "#ffffff", "#ff9f1c"];
+    function boom() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * (canvas.height * 0.5);
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      for (let i = 0; i < 32; i++) {
+        const a = (Math.PI * 2 * i) / 32;
+        const s = Math.random() * 3.5 + 1.5;
+        sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, alpha: 1, color });
+      }
+    }
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        let p = sparks[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.alpha -= 0.015;
+        if (p.alpha <= 0) sparks.splice(i, 1);
+        else {
+          ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+    setInterval(boom, 1300);
+    loop();
+  </script>
+</body>
+</html>
