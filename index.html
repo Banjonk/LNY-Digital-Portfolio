@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LNY Digital Solution | บริการออกแบบระบบบัญชี Web App และการ์ดเชิญ E-Card</title>
+    <link rel="icon" href="images/agent-profile.jpg" type="image/jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -37,6 +38,20 @@
             overflow-x: hidden;
         }
 
+        /* ================= MOBILE OVERLAY BACKDROP ================= */
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: 990;
+        }
+
+        .sidebar-backdrop.show {
+            display: block;
+        }
+
         /* ================= SIDEBAR ================= */
         .sidebar {
             width: 300px;
@@ -53,12 +68,28 @@
             box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
         }
 
+        .sidebar-close-btn {
+            display: none;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
         .sidebar-header {
             padding: 24px 20px;
             text-align: center;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             cursor: pointer;
             transition: background 0.2s;
+            position: relative;
         }
 
         .sidebar-header:hover {
@@ -264,29 +295,61 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            width: calc(100% - 300px);
         }
 
-        /* Mobile Header */
+        /* Mobile Topbar (Fixed on Mobile) */
         .mobile-topbar {
             display: none;
             background: var(--sidebar-bg);
             color: #fff;
-            padding: 12px 18px;
+            padding: 10px 16px;
             align-items: center;
             justify-content: space-between;
-            position: sticky;
+            position: fixed;
             top: 0;
-            z-index: 900;
+            left: 0;
+            right: 0;
+            height: 58px;
+            z-index: 950;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .mobile-mini-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #38bdf8;
+        }
+
+        .mobile-brand-text {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #ffffff;
+            white-space: nowrap;
         }
 
         .hamburger {
-            background: #1e293b;
-            border: 1px solid #334155;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: 1px solid #3b82f6;
             color: #fff;
-            padding: 8px 12px;
+            padding: 7px 12px;
             border-radius: 8px;
-            font-size: 1.1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
             cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         /* View Sections */
@@ -308,7 +371,7 @@
         .welcome-card {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
             border-radius: 24px;
-            padding: 48px 40px;
+            padding: 44px 36px;
             color: #ffffff;
             text-align: center;
             box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
@@ -326,16 +389,17 @@
             height: 260px;
             background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
             border-radius: 50%;
+            pointer-events: none;
         }
 
         .welcome-logo {
-            width: 145px;
-            height: 145px;
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid #38bdf8;
             box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             background: #0f172a;
         }
 
@@ -352,7 +416,7 @@
         }
 
         .welcome-title {
-            font-size: 2.2rem;
+            font-size: 2.15rem;
             font-weight: 700;
             margin-bottom: 14px;
             letter-spacing: 0.5px;
@@ -360,8 +424,8 @@
 
         .welcome-desc {
             max-width: 760px;
-            margin: 0 auto 28px;
-            font-size: 1.05rem;
+            margin: 0 auto 24px;
+            font-size: 1.02rem;
             line-height: 1.75;
             color: #e2e8f0;
             font-weight: 300;
@@ -370,16 +434,21 @@
         .welcome-guide-box {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
             background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(6px);
             border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 12px 24px;
+            padding: 12px 22px;
             border-radius: 14px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: #fef08a;
             font-weight: 500;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
+        }
+
+        .guide-mobile-text {
+            display: none;
         }
 
         .welcome-actions {
@@ -396,11 +465,12 @@
             font-weight: 700;
             padding: 14px 28px;
             border-radius: 12px;
-            font-size: 1rem;
+            font-size: 0.98rem;
             box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
             transition: transform 0.2s;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
         }
 
@@ -412,13 +482,13 @@
         .services-overview-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
+            gap: 18px;
         }
 
         .service-pillar {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 24px;
+            padding: 22px;
             border: 1px solid var(--border-color);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
             cursor: pointer;
@@ -435,30 +505,30 @@
         }
 
         .pillar-icon {
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             border-radius: 12px;
             background: #eff6ff;
             color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 14px;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
         }
 
         .pillar-title {
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             font-weight: 600;
             margin-bottom: 8px;
             color: var(--text-dark);
         }
 
         .pillar-text {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
             line-height: 1.6;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .pillar-link {
@@ -473,29 +543,29 @@
         /* ================= CATEGORY / PORTFOLIO HEADER ================= */
         .section-header-bar {
             background: var(--card-bg);
-            padding: 22px 26px;
+            padding: 20px 24px;
             border-radius: 16px;
             border: 1px solid var(--border-color);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 12px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
         }
 
         .section-title-group h2 {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: var(--text-dark);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .section-title-group p {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
             margin-top: 4px;
         }
@@ -520,14 +590,14 @@
         /* Portfolio Cards Grid */
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 18px;
         }
 
         .work-card {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 22px;
+            padding: 20px;
             border: 2px solid var(--border-color);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
             transition: all 0.25s ease;
@@ -556,22 +626,22 @@
             font-weight: 600;
             padding: 4px 10px;
             border-radius: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             width: fit-content;
         }
 
         .work-card h3 {
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             font-weight: 600;
             margin-bottom: 8px;
             color: var(--text-dark);
         }
 
         .work-card p {
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
             line-height: 1.6;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .card-actions {
@@ -586,7 +656,7 @@
             background: var(--primary);
             color: #ffffff;
             text-decoration: none;
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: 9px;
             font-size: 0.84rem;
             font-weight: 500;
@@ -604,7 +674,7 @@
             border: 1px solid #cbd5e1;
             color: #1e293b;
             text-decoration: none;
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: 9px;
             font-size: 0.84rem;
             font-weight: 500;
@@ -617,7 +687,7 @@
             color: #92400e;
         }
 
-        /* Responsive Mobile */
+        /* ================= MOBILE RESPONSIVE OPTIMIZATION ================= */
         @media (max-width: 900px) {
             body {
                 flex-direction: column;
@@ -626,37 +696,98 @@
                 display: flex;
             }
             .sidebar {
+                width: 280px;
                 transform: translateX(-100%);
             }
             .sidebar.mobile-open {
                 transform: translateX(0);
             }
+            .sidebar-close-btn {
+                display: block;
+            }
             .main-content {
                 margin-left: 0;
-                padding: 20px 16px;
+                width: 100%;
+                padding: 74px 14px 28px;
             }
             .welcome-card {
-                padding: 32px 20px;
+                padding: 26px 18px;
+                border-radius: 18px;
+                margin-bottom: 20px;
+            }
+            .welcome-logo {
+                width: 96px;
+                height: 96px;
+                border-width: 3px;
+                margin-bottom: 14px;
+            }
+            .welcome-badge {
+                font-size: 0.74rem;
+                padding: 5px 12px;
+                margin-bottom: 10px;
             }
             .welcome-title {
-                font-size: 1.6rem;
+                font-size: 1.48rem;
+                margin-bottom: 10px;
+            }
+            .welcome-desc {
+                font-size: 0.88rem;
+                line-height: 1.65;
+                margin-bottom: 18px;
+                text-align: left;
+            }
+            .welcome-guide-box {
+                font-size: 0.82rem;
+                padding: 10px 14px;
+                margin-bottom: 18px;
+                line-height: 1.45;
+            }
+            .guide-desktop-text {
+                display: none;
+            }
+            .guide-mobile-text {
+                display: inline;
+            }
+            .btn-hero-primary {
+                width: 100%;
+                padding: 13px 18px;
+                font-size: 0.92rem;
+            }
+            .section-header-bar {
+                padding: 16px;
+            }
+            .section-title-group h2 {
+                font-size: 1.12rem;
+            }
+            .btn-back-home {
+                width: 100%;
+                text-align: center;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Mobile Header -->
+    <!-- Backdrop for Mobile Drawer -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeMobileSidebar()"></div>
+
+    <!-- Mobile Fixed Topbar -->
     <div class="mobile-topbar">
-        <div style="font-weight: 700; font-size: 1rem;">⚡ LNY Digital Solution</div>
-        <button class="hamburger" onclick="toggleMobileSidebar()">☰ เมนูบริการ</button>
+        <div class="mobile-brand-wrap" onclick="showHome()">
+            <img src="images/agent-profile.jpg" alt="LNY" class="mobile-mini-logo">
+            <span class="mobile-brand-text">LNY Digital Solution</span>
+        </div>
+        <button class="hamburger" onclick="toggleMobileSidebar()">☰ เลือกบริการ</button>
     </div>
 
-    <!-- Left Sidebar -->
+    <!-- Left Sidebar / Mobile Drawer -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header" onclick="showHome()" title="คลิกเพื่อกลับหน้าหลัก">
-            <!-- เปลี่ยนชื่อไฟล์โลโก้ตรงนี้ให้ตรงกับรูปโลโก้ของคุณ -->
-            <img src="images/agent-profile.jpg" alt="LNY Digital Solution Logo" class="sidebar-logo" onerror="this.src='https://ui-avatars.com/api/?name=LNY&background=0284c7&color=fff&size=150&bold=true'">
+            <button class="sidebar-close-btn" onclick="event.stopPropagation(); closeMobileSidebar();">✕</button>
+            <img src="images/agent-profile.jpg" alt="LNY Digital Solution Logo" class="sidebar-logo">
             <div class="sidebar-brand">LNY Digital Solution</div>
             <div class="sidebar-sub">บริการออกแบบระบบดิจิทัลครบวงจร<br>คลิกเลือกหมวดงานด้านล่าง</div>
         </div>
@@ -740,8 +871,7 @@
         <!-- ================= 1. HOME / DEFAULT VIEW ================= -->
         <section class="view-section active-view" id="view-home">
             <div class="welcome-card">
-                <!-- เปลี่ยนชื่อไฟล์โลโก้ตรงนี้ให้ตรงกับรูปโลโก้ของคุณ -->
-                <img src="images/agent-profile.jpg" alt="LNY Digital Solution" class="welcome-logo" onerror="this.src='https://ui-avatars.com/api/?name=LNY&background=0284c7&color=fff&size=200&bold=true'">
+                <img src="images/agent-profile.jpg" alt="LNY Digital Solution" class="welcome-logo">
                 <div>
                     <span class="welcome-badge">✨ LNY Digital Solution — บริการครบวงจรด้านดิจิทัล</span>
                 </div>
@@ -754,7 +884,8 @@
                 </p>
 
                 <div class="welcome-guide-box">
-                    👈 สนใจดูตัวอย่างผลงานประเภทไหน คลิกเลือกที่แถบเมนูด้านซ้ายมือได้เลยครับ
+                    <span class="guide-desktop-text">👈 สนใจดูตัวอย่างผลงานประเภทไหน คลิกเลือกที่แถบเมนูด้านซ้ายมือได้เลยครับ</span>
+                    <span class="guide-mobile-text">☝️ กดปุ่ม "☰ เลือกบริการ" มุมขวาบน หรือแตะเลือกหมวดงานด้านล่างได้เลยครับ</span>
                 </div>
 
                 <div class="welcome-actions">
@@ -1033,7 +1164,6 @@
             document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active-view'));
         }
 
-        // เปิดหน้าหลัก (ภาพรวมแบรนด์)
         function showHome() {
             clearAllActiveStates();
             document.getElementById('btn-home').classList.add('active');
@@ -1042,17 +1172,14 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // กดหมวดหลักด้านซ้าย -> กางดรอปดาวน์ + แสดงหมวดนั้นด้านขวา
         function toggleCategory(cat) {
             const btn = document.getElementById('btn-' + cat);
             const sub = document.getElementById('sub-' + cat);
             const isAlreadyOpen = sub.classList.contains('open');
 
-            // ปิดดรอปดาวน์หมวดอื่น
             document.querySelectorAll('.submenu').forEach(s => s.classList.remove('open'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('open'));
 
-            // เปิดดรอปดาวน์หมวดที่คลิก (ถ้าเดิมเปิดอยู่และกดซ้ำให้สลับได้ แต่ยังคงหน้าเนื้อหาไว้)
             if (!isAlreadyOpen) {
                 sub.classList.add('open');
                 btn.classList.add('open');
@@ -1064,11 +1191,9 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // กดเลือกรายการย่อยในดรอปดาวน์ -> เปิดหมวดนั้น + ไฮไลต์และเลื่อนไปหาการ์ดใบที่เลือก
         function selectWork(cat, cardId, subBtnElement) {
             clearAllActiveStates();
 
-            // คงสถานะปุ่มหลักและดรอปดาวน์เปิดไว้
             const mainBtn = document.getElementById('btn-' + cat);
             const subMenu = document.getElementById('sub-' + cat);
             mainBtn.classList.add('active', 'open');
@@ -1078,14 +1203,14 @@
                 subBtnElement.classList.add('active-sub');
             }
 
-            // แสดงหมวดหมู่ด้านขวา
             document.getElementById('view-' + cat).classList.add('active-view');
 
-            // ไฮไลต์การ์ดใบที่เลือก
             const targetCard = document.getElementById(cardId);
             if (targetCard) {
                 targetCard.classList.add('highlighted-card');
-                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => {
+                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 100);
             }
 
             closeMobileSidebar();
@@ -1093,10 +1218,12 @@
 
         function toggleMobileSidebar() {
             document.getElementById('sidebar').classList.toggle('mobile-open');
+            document.getElementById('sidebarBackdrop').classList.toggle('show');
         }
 
         function closeMobileSidebar() {
             document.getElementById('sidebar').classList.remove('mobile-open');
+            document.getElementById('sidebarBackdrop').classList.remove('show');
         }
     </script>
 </body>
