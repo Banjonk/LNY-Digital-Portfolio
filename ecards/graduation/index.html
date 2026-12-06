@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ขอแสดงความยินดีกับบัณฑิตใหม่ Congratulations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #13294b 0%, #081224 100%);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; padding: 20px;
+    }
+    .card-container {
+      background: linear-gradient(180deg, #1b365d 0%, #0f223d 100%);
+      border: 2px solid #d4af37;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+      max-width: 480px; width: 100%; padding: 32px 24px;
+      text-align: center; border-radius: 16px;
+    }
+    .congrats-badge {
+      display: inline-block; background: linear-gradient(90deg, #f6d365, #d4af37);
+      color: #081224; font-weight: 700; font-size: 0.9rem;
+      padding: 6px 20px; border-radius: 50px; letter-spacing: 1.5px; margin-bottom: 14px;
+    }
+    .grad-title { font-size: 1.55rem; font-weight: 700; color: #ffd166; margin-bottom: 18px; }
+    .photo-frame {
+      width: 195px; height: 240px; margin: 0 auto 18px auto;
+      border: 3px solid #ffd166; border-radius: 12px; padding: 4px;
+      background-color: #081224; box-shadow: 0 8px 20px rgba(255, 209, 102, 0.3);
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+    .grad-name { font-size: 1.45rem; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+    .faculty-text { font-size: 0.98rem; color: #cbd5e1; margin-bottom: 18px; line-height: 1.5; }
+    .info-box {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 10px; padding: 15px; margin-bottom: 20px;
+      font-size: 0.95rem; line-height: 1.75; color: #f1f5f9;
+    }
+    .info-box strong { color: #ffd166; }
+    .btn-map {
+      display: inline-block; padding: 12px 26px;
+      background: linear-gradient(135deg, #f6d365 0%, #d4af37 100%);
+      color: #081224; text-decoration: none; font-weight: 700;
+      border-radius: 50px; font-size: 0.95rem;
+    }
+    .footer-wish { margin-top: 20px; font-size: 0.92rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="congrats-badge">CONGRATULATIONS</div>
+    <div class="grad-title">ขอเชิญร่วมถ่ายภาพแสดงความยินดี</div>
+    <div class="photo-frame"><img src="grad.png" alt="ภาพบัณฑิต"></div>
+    <div class="grad-name">[ใส่ชื่อ-นามสกุล บัณฑิต]</div>
+    <div class="faculty-text">
+      [ชื่อคณะ / สาขาวิชา]<br>
+      <strong>[ชื่อมหาวิทยาลัย]</strong>
+    </div>
+    <div class="info-box">
+      <p><strong>วันซ้อมใหญ่ :</strong> วัน[เสาร์]ที่ [XX] [เดือน] 2569</p>
+      <p><strong>วันรับจริง :</strong> วัน[จันทร์]ที่ [XX] [เดือน] 2569</p>
+      <p><strong>จุดนัดพบ :</strong> [หน้าตึกคณะ / ลานพระบรมรูป]</p>
+      <p><strong>โทรติดต่อ :</strong> [08X-XXX-XXXX]</p>
+    </div>
+    <a href="https://maps.google.com/?q=มหาวิทยาลัยสุโขทัยธรรมาธิราช" target="_blank" class="btn-map">
+      ปักหมุดจุดนัดพบ (Google Maps)
+    </a>
+    <div class="footer-wish">มาถ่ายรูปด้วยกันเยอะๆ นะครับ / ค่ะ</div>
+  </div>
+</body>
+</html>

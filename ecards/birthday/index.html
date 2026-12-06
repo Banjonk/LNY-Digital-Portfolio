@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>สุขสันต์วันเกิด Happy Birthday</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      font-family: 'Prompt', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* 1. หน้าจอเปิด (จอดำ + ปุ่มเรืองแสงตรงกลาง) */
+    #introScreen {
+      position: fixed;
+      inset: 0;
+      background-color: #050505;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      transition: opacity 0.8s ease;
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, #ff5e7e 0%, #ff2e63 100%);
+      color: #ffffff;
+      border: none;
+      padding: 18px 38px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-family: 'Prompt', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 46, 99, 0.75);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 46, 99, 0.7); }
+      50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 46, 99, 0.95); }
+    }
+
+    /* 2. พื้นที่แสดงภาพเต็มจอมือถือ */
+    #storyStage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background-color: #000;
+    }
+
+    #bgPhoto {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.85);
+      transition: opacity 0.8s ease-in-out;
+      animation: slowZoom 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    /* Canvas สำหรับหัวใจ-ดอกไม้-ลูกโป่งลอย */
+    #floatingCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* 3. กล่องข้อความซ้อนหน้าภาพแบบมีเงาคมชัด */
+    .overlay-content {
+      position: relative;
+      z-index: 20;
+      text-align: center;
+      padding: 24px;
+      max-width: 92%;
+    }
+
+    .headline-text {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #ff4d6d;
+      text-shadow: 0 2px 4px #000000, 0 0 12px rgba(0, 0, 0, 0.9);
+      margin-bottom: 14px;
+      animation: fadeSlideUp 0.8s ease;
+    }
+
+    .caption-text {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.65;
+      text-shadow: 2px 2px 4px #000000, -1px -1px 3px #000000, 0 4px 12px rgba(0, 0, 0, 0.95);
+      white-space: pre-line;
+      animation: fadeSlideUp 0.8s ease;
+    }
+
+    /* 4. ปุ่ม "ดูอีกครั้ง" ตอนจบสไลด์สุดท้าย */
+    #replayBtn {
+      display: none;
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      background: rgba(15, 15, 15, 0.82);
+      color: #ffffff;
+      border: 2px solid #ff4d6d;
+      padding: 12px 30px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-family: 'Prompt', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255, 77, 109, 0.6);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ไฟล์เสียงเพลงประกอบ (วางไฟล์ music.mp3 ในโฟลเดอร์เดียวกัน) -->
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <!-- หน้าจอดำเริ่มต้น -->
+  <div id="introScreen">
+    <button class="btn-start" onclick="startStory()">เปิดรับความรักจากใจ ❤️</button>
+  </div>
+
+  <!-- หน้าจอแสดงรูปเต็มจอและคำอวยพร -->
+  <div id="storyStage">
+    <img id="bgPhoto" src="A1.png" alt="Story Photo">
+    <canvas id="floatingCanvas"></canvas>
+
+    <div class="overlay-content">
+      <div id="headlineBox" class="headline-text"></div>
+      <div id="captionBox" class="caption-text"></div>
+    </div>
+
+    <button id="replayBtn" onclick="replayStory()">ดูอีกครั้ง ❤️</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ตั้งค่าชุดสไลด์รูปภาพและข้อความแต่ละหน้าตรงนี้ (เพิ่ม/ลดได้ตามต้องการ)
+    // =========================================================================
+    const storySlides = [
+      {
+        image: "A1.png",
+        headline: "🎈 Happy Birthday",
+        caption: "ขอบคุณนะที่รัก ที่เคียงข้างกัน\nมาตลอด...\nไม่ว่าวันข้างหน้าจะเป็น\nอย่างไร..."
+      },
+      {
+        image: "A2.png",
+        headline: "",
+        caption: "ขอให้มีแต่รอยยิ้มและความสุข\nสุขภาพแข็งแรงในทุกๆ วัน\nสมหวังในทุกสิ่งที่ตั้งใจนะ"
+      },
+      {
+        image: "A3.png",
+        headline: "",
+        caption: "1 มิถุนายน 2569\nสุขสันต์วันเกิดนะ [ใส่ชื่อผู้รับ]\nที่รักของ [ใส่ชื่อผู้ส่ง] ❤️"
+      }
+    ];
+
+    let slideIndex = 0;
+    let slideTimer = null;
+    const music = document.getElementById("bgMusic");
+
+    function startStory() {
+      const intro = document.getElementById("introScreen");
+      const stage = document.getElementById("storyStage");
+
+      // เล่นเพลงที่ความดัง 90%
+      music.volume = 0.9;
+      music.play().catch(() => {});
+
+      intro.style.opacity = "0";
+      setTimeout(() => {
+        intro.style.display = "none";
+        stage.style.display = "flex";
+        showSlide(0);
+        startAutoPlay();
+      }, 700);
+    }
+
+    function showSlide(index) {
+      const slide = storySlides[index];
+      const imgEl = document.getElementById("bgPhoto");
+      const headEl = document.getElementById("headlineBox");
+      const capEl = document.getElementById("captionBox");
+      const replayBtn = document.getElementById("replayBtn");
+
+      imgEl.style.opacity = "0";
+      setTimeout(() => {
+        imgEl.src = slide.image;
+        imgEl.style.opacity = "1";
+        headEl.innerText = slide.headline;
+        capEl.innerText = slide.caption;
+
+        // โชว์ปุ่ม "ดูอีกครั้ง" เมื่อถึงสไลด์สุดท้าย
+        if (index === storySlides.length - 1) {
+          replayBtn.style.display = "block";
+        } else {
+          replayBtn.style.display = "none";
+        }
+      }, 300);
+    }
+
+    function startAutoPlay() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        if (slideIndex < storySlides.length - 1) {
+          slideIndex++;
+          showSlide(slideIndex);
+        } else {
+          clearInterval(slideTimer); // หยุดค้างที่ภาพสุดท้ายพร้อมปุ่มดูอีกครั้ง
+        }
+      }, 4500); // เปลี่ยนหน้าทุก 4.5 วินาที
+    }
+
+    function replayStory() {
+      slideIndex = 0;
+      showSlide(0);
+      startAutoPlay();
+    }
+
+    // =========================================================================
+    // เอฟเฟกต์หัวใจ ดอกไม้ และลูกโป่งลอยโปรยปราย
+    // =========================================================================
+    const canvas = document.getElementById("floatingCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const icons = ["❤️", "🌸", "🎈", "💖"];
+    let floaters = [];
+
+    for (let i = 0; i < 24; i++) {
+      floaters.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 14 + 14,
+        speedY: Math.random() * 1.2 + 0.6,
+        drift: (Math.random() - 0.5) * 0.8,
+        icon: icons[Math.floor(Math.random() * icons.length)]
+      });
+    }
+
+    function animateFloaters() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      floaters.forEach(f => {
+        ctx.font = `${f.size}px Arial`;
+        ctx.fillText(f.icon, f.x, f.y);
+        f.y -= f.speedY;
+        f.x += f.drift;
+
+        if (f.y < -30) {
+          f.y = canvas.height + 20;
+          f.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(animateFloaters);
+    }
+    animateFloaters();
+  </script>
+
+</body>
+</html>
