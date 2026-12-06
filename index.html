@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LNY Digital Solution | ศูนย์รวมผลงานพัฒนาเว็บแอป ระบบบัญชี Google Sheets และ E-Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; user-select: none; }
+        
+        /* Navbar */
+        nav { background: var(--primary); color: #fff; padding: 12px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .brand { font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; color: #38bdf8; }
+        .nav-links { display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
+        .nav-links a:hover { color: #38bdf8; }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 50px 20px; text-align: center; }
+        .hero-logo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #38bdf8; margin-bottom: 16px; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+        .hero h1 { font-size: 2rem; margin-bottom: 10px; }
+        .hero p { max-width: 720px; margin: 0 auto 24px; color: #cbd5e1; font-size: 1.05rem; }
+        .btn-fastwork-hero { display: inline-block; background: #f59e0b; color: #0f172a; font-weight: 700; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-size: 1.05rem; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); transition: 0.2s; }
+        .btn-fastwork-hero:hover { background: #fbbf24; transform: translateY(-2px); }
+
+        /* Container & Section */
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .section-title { text-align: center; margin-bottom: 30px; }
+        .section-title h2 { font-size: 1.65rem; color: var(--primary); margin-bottom: 6px; }
+        .section-title p { color: var(--muted); font-size: 0.95rem; }
+
+        /* Google Sheets Interactive Showcase */
+        .sheets-box { background: var(--card); border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.05); overflow: hidden; margin-bottom: 50px; }
+        .sheets-tabs { display: flex; flex-wrap: wrap; background: #f1f5f9; border-bottom: 1px solid var(--border); padding: 10px 10px 0; gap: 6px; }
+        .tab-btn { padding: 10px 16px; border: 1px solid transparent; border-bottom: none; border-radius: 10px 10px 0 0; background: #e2e8f0; color: #475569; font-weight: 500; font-size: 0.88rem; cursor: pointer; transition: 0.2s; }
+        .tab-btn:hover { background: #cbd5e1; }
+        .tab-btn.active { background: #ffffff; color: var(--accent); font-weight: 600; border-color: var(--border); box-shadow: 0 -2px 5px rgba(0,0,0,0.03); }
+        
+        .sheet-info-bar { padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .sheet-info-text h3 { font-size: 1.1rem; color: var(--primary); }
+        .sheet-info-text span { font-size: 0.85rem; color: var(--muted); }
+        
+        .iframe-wrapper { position: relative; width: 100%; height: 580px; background: #f8fafc; }
+        .iframe-wrapper iframe { width: 100%; height: 100%; border: none; }
+        .shield-badge { position: absolute; bottom: 12px; right: 16px; background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 0.75rem; padding: 5px 12px; border-radius: 20px; pointer-events: none; }
+
+        /* Cards Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-bottom: 50px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.03); transition: 0.2s; }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .card-badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; width: fit-content; }
+        .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--primary); }
+        .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+        .card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        
+        .btn { flex: 1; text-align: center; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: 0.2s; min-width: 120px; }
+        .btn-demo { background: var(--accent); color: #fff; }
+        .btn-demo:hover { background: var(--accent-hover); }
+        .btn-order { background: #f1f5f9; color: var(--primary); border: 1px solid #cbd5e1; }
+        .btn-order:hover { background: #e2e8f0; }
+
+        /* Footer */
+        footer { background: var(--primary); color: #94a3b8; text-align: center; padding: 30px 20px; font-size: 0.9rem; }
+        footer strong { color: #fff; }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.5rem; }
+            .iframe-wrapper { height: 450px; }
+            .tab-btn { font-size: 0.8rem; padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <!-- แถบเมนูนำทาง -->
+    <nav>
+        <div class="nav-container">
+            <div class="brand">⚡ LNY Digital Solution</div>
+            <div class="nav-links">
+                <a href="#sheets-section">📊 ระบบ Google Sheets</a>
+                <a href="#webapp-section">🌐 ตัวอย่าง Web App</a>
+                <a href="#ecard-section">💌 การ์ดเชิญ E-Card</a>
+                <a href="https://fastwork.com/user/2potps" target="_blank" style="color: #fbbf24; font-weight: 600;">🛒 จ้างงาน Fastwork</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ส่วนหัวแบรนด์ -->
+    <header class="hero">
+        <img src="images/agent-profile.jpg" alt="LNY Digital Solution" class="hero-logo">
+        <h1>LNY Digital Solution</h1>
+        <p>ศูนย์รวมผลงานพัฒนาเว็บไซต์ธุรกิจ ระบบจัดการร้านค้าและบัญชีอัตโนมัติบน Google Sheets และสื่อการ์ดเชิญออนไลน์ครบวงจร ออกแบบปรับแต่งให้ตรงกับธุรกิจของคุณ 100%</p>
+        <a href="https://fastwork.com/user/2potps" target="_blank" class="btn-fastwork-hero">🚀 ดูแพ็กเกจบริการและสั่งทำงานผ่าน Fastwork</a>
+    </header>
+
+    <div class="container">
+
+        <!-- โซนที่ 1: แดชบอร์ด Google Sheets (สลับแท็บเล่นได้จริง แต่ห้ามก๊อปปี้/ดาวน์โหลด) -->
+        <section id="sheets-section">
+            <div class="section-title">
+                <h2>📊 ระบบจัดการธุรกิจ & บัญชีอัตโนมัติ (Google Sheets)</h2>
+                <p>คลิกเลือกแท็บด้านล่างเพื่อทดลองกดสลับดูหน้าต่างการทำงานจริงของแต่ละระบบ (โหมดแสดงตัวอย่างเพื่อความปลอดภัยของข้อมูล)</p>
+            </div>
+
+            <div class="sheets-box">
+                <div class="sheets-tabs">
+                    <button class="tab-btn active" onclick="switchSheet(0, this)">1. บัญชีรายรับ-จ่าย & ภาษี</button>
+                    <button class="tab-btn" onclick="switchSheet(1, this)">2. ระบบขายหน้าร้าน POS</button>
+                    <button class="tab-btn" onclick="switchSheet(2, this)">3. บริหารงานบุคคล HR & เงินเดือน</button>
+                    <button class="tab-btn" onclick="switchSheet(3, this)">4. ต้นทุนสูตรอาหาร BOM (V.1)</button>
+                    <button class="tab-btn" onclick="switchSheet(4, this)">5. ต้นทุนสูตรอาหาร BOM (V.2)</button>
+                    <button class="tab-btn" onclick="switchSheet(5, this)">6. ใบเสนอราคา & ใบกำกับภาษี VAT</button>
+                    <button class="tab-btn" onclick="switchSheet(6, this)">7. ระบบติดตามลูกค้า CRM</button>
+                </div>
+
+                <div class="sheet-info-bar">
+                    <div class="sheet-info-text">
+                        <h3 id="sheet-title">LNY Tax & Bookkeeping — ระบบบันทึกรายรับ-รายจ่ายและสรุปภาษีอัตโนมัติ</h3>
+                        <span id="sheet-desc">กดสลับแท็บย่อยด้านล่างของตารางเพื่อดูหน้า Dashboard สรุปยอดรายเดือนและรายงานภาษี</span>
+                    </div>
+                    <a href="https://fastwork.com/user/2potps" target="_blank" class="btn btn-demo" style="flex: unset; padding: 8px 18px;">🛒 สั่งทำชีตแบบนี้ผ่าน Fastwork</a>
+                </div>
+
+                <div class="iframe-wrapper">
+                    <iframe id="sheet-frame" src="https://docs.google.com/spreadsheets/d/12ZaV_uIpnC4KaJLatiKx8mm2ZLByuayKPvBz6pS82oU/preview"></iframe>
+                    <div class="shield-badge">🔒 โหมดแสดงตัวอย่าง (View Only) — สงวนสิทธิ์การดาวน์โหลดและคัดลอกสูตร</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- โซนที่ 2: ตัวอย่าง Web App (ลิงก์จริงทั้ง 3 เว็บ) -->
+        <section id="webapp-section">
+            <div class="section-title">
+                <h2>🌐 ตัวอย่างผลงานพัฒนาเว็บไซต์ & Web Application</h2>
+                <p>รองรับการใช้งานทั้งบนมือถือและคอมพิวเตอร์ โหลดไว ใช้งานง่าย ไม่ต้องเสียค่าเช่าโฮสติ้งรายเดือน</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <span class="card-badge">Web Portal & Calculator</span>
+                        <h3>Demo Insurance Portal</h3>
+                        <p>เว็บไซต์ศูนย์รวมข้อมูลประกันภัย พร้อมระบบคำนวณเบี้ยอัตโนมัติ คลังโบรชัวร์ PDF และปุ่มเชื่อมต่อ LINE OA / ชำระเงิน</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://banjonk.github.io/Demo-Insurance-Portal/" target="_blank" class="btn btn-demo">▶️ ทดลองเล่นเว็บจริง</a>
+                        <a href="https://fastwork.com/user/2potps" target="_blank" class="btn btn-order">🛒 สั่งทำเว็บแนวนี้</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-badge">Auto-Update & Affiliate Web</span>
+                        <h3>LNY Movie Radar</h3>
+                        <p>เว็บแอปพลิเคชันแนะนำภาพยนตร์และค้นหาความบันเทิง จัดหมวดหมู่อัตโนมัติ พร้อมระบบเชื่อมต่อลิงก์สร้างรายได้ Affiliate</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://banjonk.github.io/LNY-Movie-Radar/" target="_blank" class="btn btn-demo">▶️ ทดลองเล่นเว็บจริง</a>
+                        <a href="https://fastwork.com/user/2potps" target="_blank" class="btn btn-order">🛒 สั่งทำเว็บแนวนี้</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-badge">Utility & Web Tools</span>
+                        <h3>Web Tool Hub</h3>
+                        <p>ศูนย์รวมเครื่องมือออนไลน์สารพัดประโยชน์ ใช้งานผ่านเบราว์เซอร์ได้ทันที โหลดไว รองรับทั้งหน้าจอคอมพิวเตอร์และมือถือ</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://banjonk.github.io/Web-Tool-Hub/" target="_blank" class="btn btn-demo">▶️ ทดลองเล่นเว็บจริง</a>
+                        <a href="https://fastwork.com/user/2potps" target="_blank" class="btn btn-order">🛒 สั่งทำเว็บแนวนี้</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- โซนที่ 3: การ์ดเชิญออนไลน์ E-Card -->
+        <section id="ecard-section">
+            <div class="section-title">
+                <h2>💌 บริการออกแบบการ์ดเชิญออนไลน์ & E-Card ครบทุกโอกาส</h2>
+                <p>ส่งลิงก์ผ่าน LINE หรือ Facebook ได้ทันที มีแอนิเมชันสวยงาม พร้อมปุ่มแผนที่ Google Maps และ QR Code</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <span class="card-badge">Ordination</span>
+                        <h3>การ์ดงานอุปสมบท (Ordination)</h3>
+                        <p>การ์ดเชิญร่วมงานบวชออนไลน์ ดีไซน์ไทยร่วมสมัย ใส่กำหนดการพิธีการ แผนที่วัด และรายชื่อเจ้าภาพครบถ้วน</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="ecards/ordination/index.html" target="_blank" class="btn btn-demo">▶️ เปิดดูตัวอย่างการ์ด</a>
+                        <a href="https://fastwork.com/user/2potps" target="_blank" class="btn btn-order">🛒 สั่งทำการ์ด</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-badge">Graduation</span>
+                        <h3>การ์ดแสดงความยินดีจบการศึกษา (2 รูปแบบ)</h3>
+                        <p>รองรับทั้งแบบมาตรฐานและแบบเต็มจอ (Fullscreen) ใส่รูปถ่ายบัณฑิต กำหนดการวันซ้อม-วันรับจริง และจุดนัดพบ</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="ecards/graduation/index.html" target="_blank" class="btn btn-demo">▶️ แบบปกติ</a>
+                        <a href="ecards/graduation-fullscreen/index.html" target="_blank" class="btn btn-demo">▶️ แบบเต็มจอ</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-badge">Birthday & Celebration</span>
+                        <h3>การ์ดเชิญงานวันเกิด (Birthday)</h3>
+                        <p>การ์ดอวยพรและเชิญร่วมงานปาร์ตี้วันเกิด สีสันสดใส พร้อมลูกเล่นแอนิเมชันและปุ่มกดยืนยันการเข้าร่วมงาน</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="ecards/birthday/index.html" target="_blank" class="btn btn-demo">▶️ เปิดดูตัวอย่างการ์ด</a>
+                        <a href="https://fastwork.com/user/2potps" target="_blank" class="btn btn-order">🛒 สั่งทำการ์ด</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-badge">New Year & Festival</span>
+                        <h3>การ์ดอวยพรปีใหม่ (2 รูปแบบ)</h3>
+                        <p>การ์ดส่งความสุขเทศกาลปีใหม่สำหรับองค์กรและบุคคล มีให้เลือกทั้งแบบปกติและแบบเต็มจอ (Fullscreen)</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="ecards/newyear/index.html" target="_blank" class="btn btn-demo">▶️ แบบปกติ</a>
+                        <a href="ecards/newyear-fullscreen/index.html" target="_blank" class="btn btn-demo">▶️ แบบเต็มจอ</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-badge">Memorial</span>
+                        <h3>การ์ดกำหนดการพิธีสวดอภิธรรม (Memorial)</h3>
+                        <p>การ์ดแจ้งข่าวและกำหนดการงานศพ ดีไซน์สุภาพ เรียบร้อย ส่งแจ้งญาติมิตรผ่าน LINE ได้รวดเร็ว พร้อมพิกัดวัด</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="ecards/memorial/index.html" target="_blank" class="btn btn-demo">▶️ เปิดดูตัวอย่างการ์ด</a>
+                        <a href="https://fastwork.com/user/2potps" target="_blank" class="btn btn-order">🛒 สั่งทำการ์ด</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 <strong>LNY Digital Solution</strong> — พัฒนาเว็บไซต์ ระบบจัดการข้อมูล และสื่อดิจิทัลครบวงจร</p>
+        <p style="margin-top: 6px; font-size: 0.82rem;">ติดต่องานและชมรีวิวลูกค้าจริงได้ที่ <a href="https://fastwork.com/user/2potps" target="_blank" style="color: #38bdf8;">Fastwork.com/user/2potps</a></p>
+    </footer>
+
+    <script>
+        const sheetsData = [
+            {
+                title: "LNY Tax & Bookkeeping — ระบบบันทึกรายรับ-รายจ่ายและสรุปภาษีอัตโนมัติ",
+                desc: "เหมาะสำหรับฟรีแลนซ์และร้านค้า สรุปกำไร-ขาดทุนรายเดือน พร้อมคำนวณภาษีเบื้องต้น",
+                url: "https://docs.google.com/spreadsheets/d/12ZaV_uIpnC4KaJLatiKx8mm2ZLByuayKPvBz6pS82oU/preview"
+            },
+            {
+                title: "LNY Smart POS & Account — ระบบขายหน้าร้าน ตัดสต็อก และสรุปบัญชี",
+                desc: "บันทึกยอดขายรายวัน เช็กสต็อกสินค้าคงเหลือ และออกรายงานสรุปยอดอัตโนมัติ",
+                url: "https://docs.google.com/spreadsheets/d/12SmwduCPF2Ir5VD6jsg3lN_6DIwc0S_c9CWRwCDiWss/preview"
+            },
+            {
+                title: "LNY Smart HR & Payroll — ระบบจัดการพนักงานและคำนวณเงินเดือนอัตโนมัติ",
+                desc: "บันทึกเวลาทำงาน คำนวณโอที ประกันสังคม ภาษีหัก ณ ที่จ่าย และออกสลิปเงินเดือน",
+                url: "https://docs.google.com/spreadsheets/d/1d6yu7Z2-tCi3hgse5gZuu7O_-QfSdJP78GnG6Rx8kkA/preview"
+            },
+            {
+                title: "LNY Smart Recipe & BOM Costing (V.1) — ระบบคำนวณต้นทุนสูตรอาหารและวัตถุดิบ",
+                desc: "คำนวณต้นทุนต่อจาน/ต่อชิ้น อัปเดตราคาวัตถุดิบอัตโนมัติ พร้อมคำนวณจุดคุ้มทุนและกำไร",
+                url: "https://docs.google.com/spreadsheets/d/1Aub0QGa97KDm4HEekgYZvuHXyNRl2MyQWOHsLlQnSQw/preview"
+            },
+            {
+                title: "LNY Smart Recipe & BOM Costing (V.2) — ระบบคำนวณต้นทุนการผลิตขั้นสูง",
+                desc: "เวอร์ชันอัปเกรด รองรับการคำนวณวัตถุดิบแฝง ค่าบรรจุภัณฑ์ และตั้งราคาขายหลายระดับ",
+                url: "https://docs.google.com/spreadsheets/d/1tMjExdw0yvsQ-AQirm4MQfyIcivBoYRWNZS5yEq6GwA/preview"
+            },
+            {
+                title: "LNY Smart Quotation & Invoice — ระบบออกใบเสนอราคา ใบแจ้งหนี้ และคำนวณ VAT",
+                desc: "ดึงฐานข้อมูลลูกค้าและสินค้าอัตโนมัติ คำนวณ VAT 7% หัก ณ ที่จ่าย และแปลงตัวเลขเป็นตัวอักษรไทย",
+                url: "https://docs.google.com/spreadsheets/d/1_H88V_w_NYhiFdhq8B63arUMFrj28IF_JVjh8vXLdvE/preview"
+            },
+            {
+                title: "LNY Smart CRM Sales Pipeline — ระบบติดตามลูกค้าและบริหารทีมขาย",
+                desc: "ติดตามสถานะลูกค้าแต่ละราย วิเคราะห์โอกาสปิดการขาย และแสดงกราฟยอดขายรายบุคคล",
+                url: "https://docs.google.com/spreadsheets/d/11ilmQXQubOgzHotsGwQpvctUCkJPqTyvpfN4JjfGomQ/preview"
+            }
+        ];
+
+        function switchSheet(index, btnElement) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            document.getElementById('sheet-title').innerText = sheetsData[index].title;
+            document.getElementById('sheet-desc').innerText = sheetsData[index].desc;
+            document.getElementById('sheet-frame').src = sheetsData[index].url;
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
